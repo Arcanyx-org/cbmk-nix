@@ -27,7 +27,7 @@ modlist="coreboot flashrom grub memtest86plus seabios u-boot"
 
 dirlist="resources util"
 
-filelist="lbmk modify download build README.md COPYING Makefile update"
+filelist="gbmk modify download build README.md COPYING Makefile update"
 filelist="${filelist} version versiondate projectname .gitcheck gitclone"
 
 version="version-unknown"

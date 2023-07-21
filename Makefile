@@ -1,10 +1,6 @@
 # 
-# Makefile for meme purposes
-# You can use this, but it just runs lbmk commands.
-#
-# See docs/maintain/ and docs/git/ for information about the build system:
-# https://libreboot.org/docs/maintain/
-# https://libreboot.org/docs/build/
+# Makefile for official GNU purposes
+# You can use this, but it just runs gbmk commands.
 #
 # Copyright (C) 2020, 2021, 2023 Leah Rowe <info@minifree.org>
 # Copyright (C) 2022 Ferass El Hafidi <vitali64pmemail@protonmail.com>

@@ -191,48 +191,13 @@ censor_blobs()
 		return
 	fi
 
-	printf "Doing this to coreboot: https://en.wikipedia.org/wiki/Book_burning\n"
-	printf "Whatever you do, don't read: https://libreboot.org/news/policy.html\n"
-
 	rm -Rf coreboot/coreboot/
 	rm -Rf coreboot/.git* coreboot/*/.git* \
 			coreboot/*/3rdparty/*/.git*
 	rm -Rf coreboot/*/util/nvidia/cbootimage/.git*
 
-	# Also delete that nasty evil documentation that
-	# tells users how to install coreboot, because those
-	# evil coreboot people recommend blobs sometimes. /s
+	# can never be too careful!
 	rm -Rf coreboot/*/Documentation
-
-	# it's basically book-burning. GNU FSDG policy == censorship.
-	# https://en.wikipedia.org/wiki/Book_burning
-
-	# there is a much better way:
-	# https://libreboot.org/news/policy.html
-
-	# but this version of libreboot is designed for the FSF
-	# to use in their GNU Boot project.
-
-	# and i guarantee you, they will remove the above comments
-	# if they fork this code.
-
-	# *they* will call it FREEDOM.
-
-	# but it's not. they're removing your freedom to choose.
-	# and censoring everything they don't like.
-
-	# they will decide what is good for you.
-	# they will decide against you.
-	# and if you fell for their propaganda, you'll feel
-	# pure. despite the fact that your machine is still
-	# full of blobs, even if the boot flash is blob-free.
-	# see:
-	# https://libreboot.org/faq.html#what-other-firmware-exists-outside-of-libreboot
-
-	# this, despite the fact that libreboot is a free software
-	# project. they call it non-free. the truth is written here:
-
-	# https://libreboot.org/freedom-status.html
 
 	for cbdir in coreboot/*; do
 		if [ ! -d "${cbdir}" ]; then continue; fi

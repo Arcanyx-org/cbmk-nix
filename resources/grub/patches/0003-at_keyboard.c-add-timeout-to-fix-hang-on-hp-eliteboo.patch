@@ -1,7 +1,7 @@
-From 674002256247a01f4969a3795a5aceca68792a55 Mon Sep 17 00:00:00 2001
+From a35dc04295c0b3bd04c2ed9945fedb6fb09427cd Mon Sep 17 00:00:00 2001
 From: Riku Viitanen <riku.viitanen@protonmail.com>
 Date: Fri, 21 Apr 2023 21:41:07 +0300
-Subject: [PATCH] at_keyboard.c: add timeout to fix hang on hp elitebooks
+Subject: [PATCH 3/3] at_keyboard.c: add timeout to fix hang on hp elitebooks
 
 This fixes GRUB on Coreboot on HP EliteBooks by implementing
 a 200ms timeout. GRUB used to hang. see: https://ticket.coreboot.org/issues/141
@@ -32,5 +32,5 @@ index 597111077..28d1d0a77 100644
  
  static grub_uint8_t
 -- 
-2.40.0
+2.40.1
 

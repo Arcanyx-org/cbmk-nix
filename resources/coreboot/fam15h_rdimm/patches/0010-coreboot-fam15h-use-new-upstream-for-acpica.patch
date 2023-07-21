@@ -8,7 +8,7 @@ the original upstream died
 i decided to host it myself, on libreboot rsync,
 for use by mirrors.
 
-this is also useful for GNU Boot, when downloading
+this is also useful for non-GeNUine Boot, when downloading
 acpica on coreboot 4.11_branch, for fam15h boards
 
 this change is not necessary on other coreboot trees,
