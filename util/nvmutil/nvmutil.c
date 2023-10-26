@@ -1,24 +1,80 @@
-/* Copyright (c) 2022, 2023 Leah Rowe <info@minifree.org> */
 /* SPDX-License-Identifier: MIT */
+/* SPDX-FileCopyrightText: 2022, 2023 Leah Rowe <leah@libreboot.org> */
 
-#include "nvmutil.h"
+#include <sys/stat.h>
+
+#include <dirent.h>
+#include <err.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+void cmd_setchecksum(void), cmd_brick(void), cmd_copy(void), writeGbeFile(void),
+    cmd_dump(void), cmd_setmac(void), readGbeFile(void), showmac(int partnum),
+    hexdump(int partnum), handle_endianness(int partnum), openFiles(const char *path);
+int macAddress(const char *strMac, uint16_t *mac), validChecksum(int partnum);
+uint8_t hextonum(char chs), rhex(void);
+
+#define COMMAND argv[2]
+#define MAC_ADDRESS argv[3]
+#define PARTNUM argv[3]
+#define SIZE_4KB 0x1000
+
+uint16_t buf16[SIZE_4KB], mac[3] = {0, 0, 0};
+uint8_t *buf = (uint8_t *) &buf16;
+size_t nf = 128, gbe[2];
+uint8_t nvmPartModified[2] = {0, 0}, skipread[2] = {0, 0};
+int e = 1, flags = O_RDWR, rfd, fd, part, gbeFileModified = 0;
+
+const char *strMac = NULL, *strRMac = "??:??:??:??:??:??", *filename = NULL;
+
+typedef struct op {
+	char *str;
+	void (*cmd)(void);
+	int args;
+} op_t;
+op_t op[] = {
+{ .str = "dump", .cmd = cmd_dump, .args = 3},
+{ .str = "setmac", .cmd = cmd_setmac, .args = 3},
+{ .str = "swap", .cmd = writeGbeFile, .args = 3},
+{ .str = "copy", .cmd = cmd_copy, .args = 4},
+{ .str = "brick", .cmd = cmd_brick, .args = 4},
+{ .str = "setchecksum", .cmd = cmd_setchecksum, .args = 4},
+};
+void (*cmd)(void) = NULL;
+
+#define ERR() errno = errno ? errno : ECANCELED
+#define err_if(x) if (x) err(ERR(), "%s", filename)
+
+#define xopen(f,l,p) if (opendir(l) != NULL) err(errno = EISDIR, "%s", l); \
+    if ((f = open(l, p)) == -1) err(ERR(), "%s", l); \
+    if (fstat(f, &st) == -1) err(ERR(), "%s", l)
+
+#define word(pos16, partnum) buf16[pos16 + (partnum << 11)]
+#define setWord(pos16, p, val16) if ((gbeFileModified = 1) && \
+    word(pos16, p) != val16) nvmPartModified[p] = 1 | (word(pos16, p) = val16)
 
 int
 main(int argc, char *argv[])
 {
-	xpledge("stdio rpath wpath unveil", NULL);
-	xunveil("/dev/urandom", "r");
-	err_if((errno = argc < 3 ? EINVAL : errno));
-	if ((flags = (strcmp(COMMAND, "dump") == 0) ? O_RDONLY : flags)
-	    == O_RDONLY) {
-		xunveil(FILENAME, "r");
-		xpledge("stdio rpath", NULL);
-	} else {
-		xunveil(FILENAME, "rw");
-		xpledge("stdio rpath wpath", NULL);
-	}
-	openFiles(FILENAME);
-	xpledge("stdio", NULL);
+	if (argc < 3)
+		err(errno = ECANCELED, "Too few arguments");
+	flags = (strcmp(COMMAND, "dump") == 0) ? O_RDONLY : flags;
+	filename = argv[1];
+#ifdef __OpenBSD__
+	err_if(unveil("/dev/urandom", "r") == -1);
+	err_if(unveil(filename, flags == O_RDONLY ? "r" : "rw") == -1);
+	err_if(pledge(flags == O_RDONLY ? "stdio rpath" : "stdio rpath wpath",
+	    NULL) == -1);
+#endif
+	openFiles(filename);
+#ifdef __OpenBSD__
+	err_if(pledge("stdio", NULL) == -1);
+#endif
 
 	for (int i = 0; i < 6; i++)
 		if (strcmp(COMMAND, op[i].str) == 0)
@@ -31,12 +87,12 @@ main(int argc, char *argv[])
 		    || PARTNUM[1] ? EINVAL : errno));
 	err_if((errno = (cmd == NULL) ? EINVAL : errno));
 
-	readGbeFile(FILENAME);
+	readGbeFile();
 	(*cmd)();
 
-	if ((gbeFileModified) && (flags != O_RDONLY))
-		writeGbeFile(FILENAME);
-	err_if((errno != 0) && (cmd != &cmd_dump));
+	if ((gbeFileModified) && (flags != O_RDONLY) && (cmd != writeGbeFile))
+		writeGbeFile();
+	err_if((errno != 0) && (cmd != cmd_dump));
 	return errno;
 }
 
@@ -45,23 +101,23 @@ openFiles(const char *path)
 {
 	struct stat st;
 	xopen(fd, path, flags);
-	if ((st.st_size != SIZE_8KB))
+	if ((st.st_size != (SIZE_4KB << 1)))
 		err(errno = ECANCELED, "File `%s` not 8KiB", path);
 	xopen(rfd, "/dev/urandom", O_RDONLY);
 	errno = errno != ENOTDIR ? errno : 0;
 }
 
 void
-readGbeFile(const char *path)
+readGbeFile(void)
 {
-	nf = ((cmd == cmd_swap) || (cmd == cmd_copy)) ? SIZE_4KB : nf;
-	skipread[part ^ 1] = (cmd == &cmd_copy) | (cmd == &cmd_setchecksum)
-	    | (cmd == &cmd_brick);
+	nf = ((cmd == writeGbeFile) || (cmd == cmd_copy)) ? SIZE_4KB : nf;
+	skipread[part ^ 1] = (cmd == cmd_copy) | (cmd == cmd_setchecksum)
+	    | (cmd == cmd_brick);
 	gbe[1] = (gbe[0] = (size_t) buf) + SIZE_4KB;
 	for (int p = 0; p < 2; p++) {
 		if (skipread[p])
 			continue;
-		xpread(fd, (uint8_t *) gbe[p], nf, p << 12, path);
+		err_if(pread(fd, (uint8_t *) gbe[p], nf, p << 12) == -1);
 		handle_endianness(p);
 	}
 }
@@ -69,7 +125,7 @@ readGbeFile(const char *path)
 void
 cmd_setmac(void)
 {
-	if (invalidMacAddress(strMac, mac))
+	if (macAddress(strMac, mac))
 		err(errno = ECANCELED, "Bad MAC address");
 	for (int partnum = 0; partnum < 2; partnum++) {
 		if (!validChecksum(part = partnum))
@@ -81,7 +137,7 @@ cmd_setmac(void)
 }
 
 int
-invalidMacAddress(const char *strMac, uint16_t *mac)
+macAddress(const char *strMac, uint16_t *mac)
 {
 	uint64_t total = 0;
 	if (strnlen(strMac, 20) == 17) {
@@ -120,7 +176,7 @@ rhex(void)
 {
 	static uint8_t n = 0, rnum[16];
 	if (!n)
-		xpread(rfd, (uint8_t *) &rnum, (n = 15) + 1, 0, "/dev/urandom");
+		err_if(pread(rfd, (uint8_t *) &rnum, (n = 15) + 1, 0) == -1);
 	return rnum[n--] & 0xf;
 }
 
@@ -171,15 +227,7 @@ void
 cmd_brick(void)
 {
 	if (validChecksum(part))
-		setWord(0x3F, part, (word(0x3F, part)) ^ 0xFF);
-}
-
-void
-cmd_swap(void)
-{
-	if ((gbeFileModified = nvmPartModified[0] = nvmPartModified[1]
-	    = validChecksum(1) | validChecksum(0)))
-		xorswap(gbe[0], gbe[1]); /* speedhack: swap ptr, not words */
+		setWord(0x3F, part, ((word(0x3F, part)) ^ 0xFF));
 }
 
 void
@@ -202,29 +250,23 @@ validChecksum(int partnum)
 }
 
 void
-setWord(int pos16, int partnum, uint16_t val16)
+writeGbeFile(void)
 {
-	if ((gbeFileModified = 1) && word(pos16, partnum) != val16)
-		nvmPartModified[partnum] = 1 | (word(pos16, partnum) = val16);
-}
-
-void
-xorswap_buf(int partnum)
-{
-	uint8_t *nbuf = (uint8_t *) gbe[partnum];
-	for (size_t w = 0; w < (nf >> 1); w++)
-		xorswap(nbuf[w << 1], nbuf[(w << 1) + 1]);
-}
-
-void
-writeGbeFile(const char *filename)
-{
-	errno = 0;
-	for (int x = gbe[0] > gbe[1] ? 1 : 0, p = 0; p < 2; p++, x ^= 1) {
-		if (!nvmPartModified[x])
+	err_if((cmd == writeGbeFile) && !(validChecksum(0) || validChecksum(1)));
+	for (int p = 0, x = (cmd == writeGbeFile) ? 1 : 0; p < 2; p++) {
+		if ((!nvmPartModified[p]) && (cmd != writeGbeFile))
 			continue;
-		handle_endianness(x);
-		xpwrite(fd, (uint8_t *) gbe[x], nf, x << 12, filename);
+		handle_endianness(p^x);
+		err_if(pwrite(fd, (uint8_t *) gbe[p^x], nf, p << 12) == -1);
 	}
-	xclose(fd, filename);
+	errno = 0;
+	err_if(close(fd) == -1);
+}
+
+void
+handle_endianness(int partnum)
+{
+	uint8_t *n = (uint8_t *) gbe[partnum];
+	for (size_t w = nf * ((uint8_t *) &e)[0], x = 1; w < nf; w += 2, x += 2)
+		n[w] ^= n[x], n[x] ^= n[w], n[w] ^= n[x];
 }
