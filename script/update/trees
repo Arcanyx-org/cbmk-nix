@@ -47,7 +47,10 @@ build_projects()
 
 	if [ "${mode}" = "fetch" ]; then
 		fetch_project_repo
-		nukeblobs "${project}" "${loc}"
+		for x in config/git/*; do
+			[ ! -f "${x}" ] && continue
+			nukeblobs "${x##*/}" "src/${x##*/}"
+		done
 		return 0
 	fi
 

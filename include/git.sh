@@ -154,6 +154,7 @@ nukeblobs()
 	del="n"
 	pjcfgdir="${1%/}"
 	pjsrcdir="${2%/}"
+	pjsrcdir="${pjsrcdir#src/}"
 	if [ ! -f "config/${pjcfgdir}/blobs.list" ]; then
 		[ "${project}" != "coreboot" ] && [ "${project}" != "u-boot" ] \
 			&& return 0
