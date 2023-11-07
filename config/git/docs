@@ -1,0 +1,30 @@
+{docs}{
+	rev: 06ac864b9a738b5daec3736ddb0fb2f94f127ee0
+	loc: docs
+	url: https://codeberg.org/vimuser/untitled
+	bkup_url: https://notabug.org/untitled/untitled
+	depend: mdfiles
+	depend: untitledwww
+}
+
+{mdfiles}{
+	rev: 8aa11d47956f6312a059a1a2d3054b50a4d3fd90
+	loc: docs/www/html
+	url: https://codeberg.org/canoeboot/cbwww
+	bkup_url: https://git.disroot.org/canoeboot/cbwww
+	depend: imgfiles
+}
+
+{imgfiles}{
+	rev: 12fd6c46c9de7161c85fa497824467ea035a721b
+	loc: docs/www/html/site/img
+	url: https://codeberg.org/canoeboot/cbwww-img
+	bkup_url: https://git.disroot.org/canoeboot/cbwww-img
+}
+
+{untitledwww}{
+	rev: 78cdadea40143a7e55b8eae48f4239d31ebb5c16
+	loc: docs/www/untitled
+	url: https://codeberg.org/vimuser/untitled-website
+	bkup_url: https://notabug.org/untitled/untitled-website
+}
