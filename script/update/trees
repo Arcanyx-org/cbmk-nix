@@ -25,9 +25,6 @@ main()
 		-c) mode="distclean" ;;
 		-x) mode="crossgcc-clean" ;;
 		-f) mode="fetch" ;;
-		-s) mode="savedefconfig" ;;
-		-l) mode="olddefconfig" ;;
-		-n) mode="nconfig" ;;
 		*) err "Invalid option" ;;
 		esac
 		shift; project="${OPTARG#src/}"; shift
@@ -191,14 +188,8 @@ handle_makefile()
 
 	run_make_command || err "handle_makefile $codedir: no makefile!"
 
-	if [ -e "${codedir}/.git" ] && [ "$project" = "u-boot" ] && \
-	    [ "$mode" = "distclean" ]; then
-		x_ git -C "$codedir" clean -fdx
-	elif [ "$mode" = "oldconfig" ] || [ "$mode" = "olddefconfig" ] || \
-	    [ "$mode" = "menuconfig" ] || [ "$mode" = "nconfig" ]; then
+	if [ "$mode" = "oldconfig" ] || [ "$mode" = "menuconfig" ]; then
 		x_ cp "${codedir}/.config" "$config"
-	elif [ "$mode" = "savedefconfig" ]; then
-		x_ cp "${codedir}/defconfig" "$config"
 	fi
 }
 

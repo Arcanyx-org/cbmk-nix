@@ -40,7 +40,7 @@ main()
 
 	[ "$1" = "dependencies" ] && xx_ install_packages $@ && cbmk_exit 0
 
-	for cmd in initcmd check_git check_project git_init excmd; do
+	for cmd in initcmd check_git check_project excmd; do
 		eval "${cmd} \$@"
 	done
 	cbmk_exit 0
@@ -53,9 +53,7 @@ initcmd()
 	check_project
 
 	case "${1}" in
-	help) usage ${0} ;;
 	list) items "${buildpath}" ;;
-	version) mkversion ;;
 	*)
 		option="${1}"
 		return 0 ;;
@@ -81,52 +79,11 @@ install_packages()
 	printf "You must install AUR packages: %s\n" "$aur_notice" 1>&2
 }
 
-# release archives contain .gitignore, but not .git.
-# cbmk can be run from cbmk.git, or an archive.
-git_init()
-{
-	[ -L ".git" ] && fail "Reference .git is a symlink"
-	[ -e ".git" ] && return 0
-	eval "$(setvars "$(date -Rd @${versiondate})" cdate _nogit)"
-
-	git init || fail "${PWD}: cannot initialise Git repository"
-	git add -A . || fail "${PWD}: cannot add files to Git repository"
-	git commit -m "${projectname} ${version}" --date "${cdate}" \
-	    --author="cbmk <cbmk@canoeboot.org>" || \
-	    fail "$PWD: can't commit ${projectname}/${version}, date $cdate"
-	git tag -a "${version}" -m "${projectname} ${version}" || \
-	    fail "${PWD}: cannot git-tag ${projectname}/${version}"
-}
-
 excmd()
 {
 	cbmkcmd="${buildpath}/${option}"
 	[ -f "${cbmkcmd}" ] || fail "Invalid command. Run: ${linkpath} help"
 	shift 1; "$cbmkcmd" $@ || fail "excmd: ${cbmkcmd} ${@}"
-}
-
-usage()
-{
-	progname=${0}
-	cat <<- EOF
-	$(mkversion)
-
-	USAGE:	${progname} <OPTION>
-
-	possible values for 'OPTION':
-	$(items "${buildpath}")
-
-	To know what ${projectname} version you're on, type:
-	${progname} version
-
-	Refer to ${projectname} documentation for more info.
-	EOF
-}
-
-mkversion()
-{
-	printf "revision: %s %s\n" "$projectname" "$version"
-	printf "revision date: %s\n" "$(date -Rud @${versiondate})"
 }
 
 cbmk_exit()
