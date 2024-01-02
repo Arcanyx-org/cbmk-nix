@@ -1,18 +1,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2020,2021,2023 Leah Rowe <leah@libreboot.org>
+# SPDX-FileCopyrightText: 2020,2021,2023,2024 Leah Rowe <leah@libreboot.org>
 # SPDX-FileCopyrightText: 2022 Caleb La Grange <thonkpeasant@protonmail.com>
 
 # This file is only used by update/project/trees
 
 eval "$(setvars "" _target rev _xm loc url bkup_url depend)"
-tmp_git_dir="${PWD}/tmp/gitclone"
 
 fetch_project_trees()
 {
 	_target="${target}"
 	[ -d "src/${project}/${project}" ] || fetch_from_upstream
 	fetch_config
-	[ -z "${rev}" ] && err "fetch_project_trees $target: undefined rev"
 	if [ -d "src/${project}/${tree}" ]; then
 		printf "download/%s %s (%s): exists\n" \
 		    "${project}" "${tree}" "${_target}" 1>&2
@@ -36,66 +34,50 @@ fetch_config()
 		eval "$(setvars "" rev tree)"
 		_xm="fetch_config ${project}/${_target}"
 		load_target_config "${_target}"
-		[ "${_target}" != "${tree}" ] && _target="${tree}" && continue
-		break
+		[ "${_target}" = "${tree}" ] && break
+		_target="${tree}"
 	done
 }
 
 load_target_config()
 {
-	[ -f "${cfgsdir}/${1}/target.cfg" ] || \
-		err "${_xm} check: target.cfg does not exist"
+	[ -f "$cfgsdir/$1/target.cfg" ] || err "$1: target.cfg missing"
 	[ -f "${cfgsdir}/${1}/seen" ] && \
 		err "${_xm} check: infinite loop in tree definitions"
 
-	. "${cfgsdir}/${1}/target.cfg" || \
-	    err "load_target_config ${cfgsdir}/${1}: cannot load config"
-
-	touch "${cfgsdir}/${1}/seen" || err "load_config $cfgsdir/$1: !mk seen"
+	. "$cfgsdir/$1/target.cfg" || err "load_target_config !$cfgsdir/$1"
+	touch "$cfgsdir/$1/seen" || err "load_config $cfgsdir/$1: !mk seen"
 }
 
 prepare_new_tree()
 {
-	printf "Creating %s tree %s (%s)\n" "${project}" "${tree}" "${_target}"
+	printf "Creating %s tree %s (%s)\n" "$project" "$tree" "$_target"
 
-	x_ cp -R "src/${project}/${project}" "src/${project}/${tree}"
-	git_reset_rev "src/${project}/${tree}" "${rev}"
-	(
-	x_ cd "src/${project}/${tree}"
-	if [ -f ".gitmodules" ]; then
-		git submodule update --init || \
-		    err "prepare_new_tree ${project}/${tree}: !submodules"
-	fi
-	)
-	git_am_patches "$PWD/src/$project/$tree" "$PWD/$cfgsdir/$tree/patches"
+	cp -R "src/${project}/${project}" "${tmpgit}" || \
+	    err "prepare_new_tree ${project}/${tree}: can't make tmpclone"
+	git_prep "$PWD/$cfgsdir/$tree/patches" "src/$project/$tree" "update"
+	nukeblobs "$project/$tree" "$project/$tree"
 }
 
 fetch_project_repo()
 {
 	scan_config "${project}" "config/git" "err"
-	verify_config
+	[ -z "${loc+x}" ] && err "fetch_project_repo $project: loc not set"
+	[ -z "${url+x}" ] && err "fetch_project_repo $project: url not set"
 
 	clone_project
 	[ -z "${depend}" ] || for d in ${depend} ; do
 		x_ ./update trees -f ${d}
 	done
-	rm -Rf "${tmp_git_dir}" || err "fetch_repo: !rm -Rf ${tmp_git_dir}"
-}
+	rm -Rf "${tmpgit}" || err "fetch_repo: !rm -Rf ${tmpgit}"
 
-verify_config()
-{
-	[ -z "${rev+x}" ] && err 'verify_config: rev not set'
-	[ -z "${loc+x}" ] && err 'verify_config: loc not set'
-	[ -z "${url+x}" ] && err 'verify_config: url not set'
-	return 0
+	for x in config/git/*; do
+ 		[ -f "${x}" ] && nukeblobs "${x##*/}" "src/${x##*/}"; continue
+	done
 }
 
 clone_project()
 {
-	rm -Rf "${tmp_git_dir}" || err "clone_project: !rm -Rf ${tmp_git_dir}"
-	mkdir -p "${tmp_git_dir%/*}" || \
-	    err "clone_project: !mkdir -p ${tmp_git_dir%/*}"
-
 	loc="${loc#src/}"
 	loc="src/${loc}"
 	if [ -d "${loc}" ]; then
@@ -103,47 +85,36 @@ clone_project()
 		return 0
 	fi
 
-	git clone ${url} "${tmp_git_dir}" || \
-	    git clone ${bkup_url} "${tmp_git_dir}" || \
-	    err "clone_project: could not download ${project}"
-	git_reset_rev "${tmp_git_dir}" "${rev}"
-	git_am_patches "${tmp_git_dir}" "${PWD}/config/${project}/patches"
-
-	x_ rm -Rf "${loc}"
-	[ "${loc}" = "${loc%/*}" ] || x_ mkdir -p ${loc%/*}
-	mv "${tmp_git_dir}" "${loc}" || \
-	    err "clone_project: !mv ${tmp_git_dir} ${loc}"
+	git clone $url "$tmpgit" || git clone $bkup_url "$tmpgit" \
+	    || err "clone_project: could not download ${project}"
+	git_prep "$PWD/config/$project/patches" "$loc"
 }
 
-git_reset_rev()
+git_prep()
 {
-	(
-	cd "${1}" || err "git_reset_rev: !cd ${1}"
-	git reset --hard ${2} || err "!git reset ${1} <- ${2}"
-	)
+	_patchdir="$1"
+	_loc="$2"
+
+	[ -z "${rev+x}" ] && err "git_prep $_loc: rev not set"
+	git -C "$tmpgit" reset --hard $rev || err "git -C $_loc: !reset $rev"
+	git_am_patches "$tmpgit" "$_patchdir" || err "!am $_loc $_patchdir"
+
+	[ $# -lt 3 ] || [ ! -f "$tmpgit/.gitmodules" ] || \
+	    git -C "$tmpgit" submodule update --init || err "prep $_loc: !mod"
+
+	[ "$_loc" = "${_loc%/*}" ] || x_ mkdir -p "${_loc%/*}"
+	mv "$tmpgit" "$_loc" || err "git_prep: !mv $tmpgit $_loc"
 }
 
 git_am_patches()
 {
-	sdir="${1}" # assumed to be absolute path
-	patchdir="${2}" # ditto
-	(
-	cd "${sdir}" || err "git_am_patches: !cd ${sdir}"
-	for patch in "${patchdir}/"*; do
-		[ -L "${patch}" ] && continue
-		[ -f "${patch}" ] || continue
-		patchfail="n"
-		git am "${patch}" || patchfail="y"
-		if [ "${patchfail}" = "y" ]; then
-			git am --abort || err  "${sdir}: !git am --abort"
-			err  "!git am ${patch} -> ${sdir}"
-		fi
+	for _patch in "$2/"*; do
+		[ -L "$_patch" ] || [ ! -f "$_patch" ] || git -C "$1" am \
+		    "$_patch" || err "git_am $1 $2: !git am $_patch"; continue
 	done
-	)
-	for patches in "${patchdir}/"*; do
-		[ -L "${patches}" ] && continue
-		[ ! -d "${patches}" ] && continue
-		git_am_patches "${sdir}" "${patches}"
+	for _patches in "$2/"*; do
+		[ ! -L "$_patches" ] && [ -d "$_patches" ] && \
+			git_am_patches "$1" "$_patches"; continue
 	done
 }
 
@@ -155,12 +126,9 @@ nukeblobs()
 	pjcfgdir="${1%/}"
 	pjsrcdir="${2%/}"
 	pjsrcdir="${pjsrcdir#src/}"
-	if [ ! -f "config/${pjcfgdir}/blobs.list" ]; then
-		[ "${project}" != "coreboot" ] && [ "${project}" != "u-boot" ] \
-			&& return 0
-		err "nukeblobs config/${pjcfgdir}: blobs.list file missing"
-	fi
-	while read blobfile; do
+	[ ! -f "config/${pjcfgdir}/blobs.list" ] && return 0
+
+	while read -r blobfile; do
 		rmf="$(realpath "src/${pjsrcdir}/${blobfile}" 2>/dev/null)" || \
 		    continue
 		[ -L "${rmf}" ] && continue # we will delete the actual file
@@ -173,6 +141,7 @@ nukeblobs()
 		    err "nukeblobs ${pjcfgdir}/blobs: can't rm \"${blobfile}\""
 		printf "nukeblobs %s: deleted \"%s\"\n" "${pjcfgdir}" "${rmf}"
 	done < "config/${pjcfgdir}/blobs.list"
+
 	[ "${del}" = "y" ] && return 0
 	printf "nukeblobs %s: no defined blobs exist in dir, src/%s\n" 1>&2 \
 	    "${pjcfgdir}" "${pjsrcdir}"

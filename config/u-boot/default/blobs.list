@@ -17,3 +17,4 @@ arch/x86/dts/microcode/m12306a8_00000010.dtsi
 arch/x86/dts/microcode/m12306a9_0000001b.dtsi
 arch/x86/dts/microcode/m7240651_0000001c.dtsi
 arch/x86/dts/microcode/mc0306d4_00000018.dtsi
+test/lib/strlcat.c

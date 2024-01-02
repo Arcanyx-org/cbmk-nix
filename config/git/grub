@@ -1,5 +1,5 @@
 {grub}{
-	rev: e58b870ff926415e23fc386af41ff81b2f588763
+	rev: b835601c7639ed1890f2d3db91900a8506011a8e
 	loc: grub
 	url: git://git.savannah.gnu.org/grub.git
 	bkup_url: https://codeberg.org/libreboot/grub

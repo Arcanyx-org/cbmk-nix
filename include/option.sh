@@ -1,20 +1,26 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # SPDX-FileCopyrightText: 2022 Caleb La Grange <thonkpeasant@protonmail.com>
 # SPDX-FileCopyrightText: 2022 Ferass El Hafidi <vitali64pmemail@protonmail.com>
-# SPDX-FileCopyrightText: 2023 Leah Rowe <leah@libreboot.org>
+# SPDX-FileCopyrightText: 2020-2024 Leah Rowe <leah@libreboot.org>
 
 cbdir="src/coreboot/default"
 cbcfgsdir="config/coreboot"
+ifdtool="cbutils/default/ifdtool"
 cbfstool="cbutils/default/cbfstool"
+grubcfgsdir="config/grub"
+layoutdir="/boot/grub/layouts"
+. "${grubcfgsdir}/modules.list"
+tmpgit="${PWD}/tmp/gitclone"
 
 eval "$(setvars "" board boarddir)"
 
 items()
 {
 	rval=1
-	[ ! -d "${1}" ] && \
-		printf "items: directory '%s' doesn't exist" "${1}" && \
-		    return 1
+	if [ ! -d "${1}" ]; then
+		printf "items: directory '%s' doesn't exist" "${1}" 1>&2
+		return 1
+	fi
 	for x in "${1}/"*; do
 		# -e used because this is for files *or* directories
 		[ -e "${x}" ] || continue
@@ -35,30 +41,38 @@ scan_config()
 	    "${_fail}" "scan_config ${confdir}: Cannot concatenate files"
 	while read -r line ; do
 		set ${line} 1>/dev/null 2>/dev/null || :
-		[ "${1%:}" = "depend" ] && depend="${depend} ${2}" && continue
-		eval "${1%:}=\"${2}\""
+		if [ "${1%:}" = "depend" ]; then
+			depend="${depend} ${2}"
+		else
+			eval "${1%:}=\"${2}\""
+		fi
 	done << EOF
 	$(eval "awk '${awkstr}' \"${revfile}\"")
 EOF
-	rm -f "${revfile}" || "${_fail}" "scan_config: Cannot remove tmpfile"
+	rm -f "$revfile" || "$_fail" "scan_config: Cannot remove tmpfile"
 }
 
 check_defconfig()
 {
 	for x in "${1}"/config/*; do
-		[ -f "${x}" ] && return 0
+		[ -f "${x}" ] && return 1
 	done
-	return 1
 }
 
-# in canoeboot 20231026, we only need cbfstool.
-# libreboot also builds ifdtool here.
 handle_coreboot_utils()
 {
-	x_ ./update trees ${_f} "src/coreboot/${1}/util/cbfstool"
-	[ -z "${mode}" ] && [ ! -f "cbutils/${1}/cbfstool" ] && \
-		x_ mkdir -p "cbutils/${1}" && \
-		x_ cp "src/coreboot/${1}/util/cbfstool/cbfstool" \
-		    "cbutils/${1}"
-	[ -z "${mode}" ] || x_ rm -Rf "cbutils/${1}"
+	for util in cbfstool ifdtool; do
+		x_ ./update trees ${_f} "src/coreboot/${1}/util/${util}"
+		[ -z "${mode}" ] && [ ! -f "cbutils/${1}/${util}" ] && \
+			x_ mkdir -p "cbutils/${1}" && \
+			x_ cp "src/coreboot/${1}/util/${util}/${util}" \
+			    "cbutils/${1}"
+		[ -z "${mode}" ] || x_ rm -Rf "cbutils/${1}"
+	done
+}
+
+remkdir()
+{
+	rm -Rf "${1}" || err "remkdir: !rm -Rf \"${1}\""
+	mkdir -p "${1}" || err "remkdir: !mkdir -p \"${1}\""
 }

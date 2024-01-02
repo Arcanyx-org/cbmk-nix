@@ -1,7 +1,7 @@
 From 70f9e72c3ff6381fe3519612de3b649c0cf26b9a Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Sat, 19 Nov 2022 16:30:24 +0000
-Subject: [PATCH 2/3] say the name libreboot, in the grub menu
+Subject: [PATCH 2/3] say the name canoeboot, in the grub menu
 
 ---
  grub-core/normal/main.c | 2 +-
@@ -16,7 +16,7 @@ index bd4431000..31308e16a 100644
    grub_term_cls (term);
  
 -  msg_formatted = grub_xasprintf (_("GNU GRUB  version %s"), PACKAGE_VERSION);
-+  msg_formatted = grub_xasprintf (_("Canoeboot 20231107 release, based on Libreboot 20231106.    https://canoeboot.org/"));
++  msg_formatted = grub_xasprintf (_("Canoeboot 20240102 release, based on Libreboot 20240102.    https://libreboot.org/"));
    if (!msg_formatted)
      return;
  
