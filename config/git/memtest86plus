@@ -1,6 +1,6 @@
 {memtest86plus}{
-	rev: 5dcd424ea7afb857c1171e747ef064d98d26afeb
+	rev: a78401b9704cfdd49c89bfb31d2df08f60521d0b
 	loc: memtest86plus
-	url: https://codeberg.org/libreboot/memtest86plus
-	bkup_url: https://github.com/memtest86plus/memtest86plus.git
+	url: https://review.coreboot.org/memtest86plus.git
+	bkup_url: https://review.coreboot.org/memtest86plus.git
 }

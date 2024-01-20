@@ -4,7 +4,7 @@
 
 # This file is only used by update/project/trees
 
-eval "$(setvars "" _target rev _xm loc url bkup_url depend)"
+eval "$(setvars "" _target rev _xm loc url bkup_url depend tree_depend xtree)"
 
 fetch_project_trees()
 {
@@ -37,6 +37,8 @@ fetch_config()
 		[ "${_target}" = "${tree}" ] && break
 		_target="${tree}"
 	done
+	[ -n "$tree_depend" ] && [ "$tree_depend" != "$tree" ] && \
+		x_ ./update trees -f "$project" "$tree_depend"; return 0
 }
 
 load_target_config()
@@ -99,11 +101,24 @@ git_prep()
 	git -C "$tmpgit" reset --hard $rev || err "git -C $_loc: !reset $rev"
 	git_am_patches "$tmpgit" "$_patchdir" || err "!am $_loc $_patchdir"
 
-	[ $# -lt 3 ] || [ ! -f "$tmpgit/.gitmodules" ] || \
-	    git -C "$tmpgit" submodule update --init || err "prep $_loc: !mod"
+	if [ "$project" != "coreboot" ] || [ $# -gt 2 ]; then
+		[ ! -f "$tmpgit/.gitmodules" ] || git -C "$tmpgit" submodule \
+		    update --init --checkout || err "git_prep $_loc: !submod"
+		if [ "$project" = "coreboot" ] && [ -n "$xtree" ] && \
+		    [ "$xtree" != "$tree" ]; then
+			(
+			cd "$tmpgit/util" || err "prep $_loc: !cd $tmpgit/util"
+			rm -Rf crossgcc || err "prep $_loc: !rm xgcc"
+			ln -s "../../$xtree/util/crossgcc" crossgcc || \
+			    err "prep $_loc: can't create xgcc symlink"
+			) || err "prep $_loc: can't create xgcc symlink"
+		fi
+	fi
 
 	[ "$_loc" = "${_loc%/*}" ] || x_ mkdir -p "${_loc%/*}"
 	mv "$tmpgit" "$_loc" || err "git_prep: !mv $tmpgit $_loc"
+	[ -n "$xtree" ] && [ ! -d "src/coreboot/$xtree" ] && \
+		x_ ./update project trees -f coreboot "$xtree"; return 0
 }
 
 git_am_patches()

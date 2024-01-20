@@ -1,5 +1,5 @@
 {grub}{
-	rev: b835601c7639ed1890f2d3db91900a8506011a8e
+	rev: 50aace6bdb918150ba47e3c16146dcca271c134a
 	loc: grub
 	url: git://git.savannah.gnu.org/grub.git
 	bkup_url: https://codeberg.org/libreboot/grub
@@ -7,7 +7,7 @@
 }
 
 {gnulib}{
-	rev: 9f48fb992a3d7e96610c4ce8be969cff2d61a01b
+	rev: d271f868a8df9bbec29049d01e056481b7a1a263
 	loc: grub/gnulib
 	url: git://git.sv.gnu.org/gnulib
 	bkup_url: https://codeberg.org/libreboot/gnulib
