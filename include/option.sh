@@ -14,6 +14,14 @@ tmpgit="${PWD}/tmp/gitclone"
 
 eval "$(setvars "" board boarddir)"
 
+threads=
+set | grep CBMK_THREADS 1>/dev/null 2>/dev/null || threads=$(nproc) || :
+[ -z "$threads" ] && threads=$CBMK_THREADS
+[ -z "$threads" ] && threads=1 # CBMK_THREADS not set, and nproc failed
+
+expr "X$threads" : "X-\{0,1\}[0123456789][0123456789]*$" \
+    1>/dev/null 2>/dev/null || threads=1 # user specified a non-integer
+
 items()
 {
 	rval=1
