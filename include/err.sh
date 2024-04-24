@@ -4,6 +4,13 @@
 version=""; versiondate=""; projectname=""; _nogit=""
 err="err_"
 
+# if "y": a coreboot target won't be built if target.cfg says release="n"
+# (this is used to exclude certain build targets from releases)
+cbmk_release=
+set | grep CBMK_RELEASE 1>/dev/null 2>/dev/null || cbmk_release="n" || :
+[ -z "$cbmk_release" ] && cbmk_release="$CBMK_RELEASE"
+[ "$cbmk_release" = "n" ] || [ "$cbmk_release" = "y" ] || cbmk_release="n"
+
 x_() {
 	[ $# -lt 1 ] || ${@} || $err "Unhandled non-zero exit: $@"; return 0
 }
