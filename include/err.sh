@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2022, 2023 Leah Rowe <leah@libreboot.org>
 
+export LC_COLLATE=C
+export LC_ALL=C
+
 version=""; versiondate=""; projectname=""; _nogit=""
 err="err_"; tmpdir=""
 
@@ -10,6 +13,7 @@ cbmk_release=
 set | grep CBMK_RELEASE 1>/dev/null 2>/dev/null || cbmk_release="n" || :
 [ -z "$cbmk_release" ] && cbmk_release="$CBMK_RELEASE"
 [ "$cbmk_release" = "n" ] || [ "$cbmk_release" = "y" ] || cbmk_release="n"
+export CBMK_RELEASE="$cbmk_release"
 
 tmpdir_was_set="y"
 set | grep TMPDIR 1>/dev/null 2>/dev/null || tmpdir_was_set="n"
