@@ -5,7 +5,7 @@ export LC_COLLATE=C
 export LC_ALL=C
 
 version=""; versiondate=""; projectname=""; _nogit=""
-err="err_"; tmpdir=""
+err="err_"; tmpdir=""; release_type=""
 
 # if "y": a coreboot target won't be built if target.cfg says release="n"
 # (this is used to exclude certain build targets from releases)
@@ -14,6 +14,17 @@ set | grep CBMK_RELEASE 1>/dev/null 2>/dev/null || cbmk_release="n" || :
 [ -z "$cbmk_release" ] && cbmk_release="$CBMK_RELEASE"
 [ "$cbmk_release" = "n" ] || [ "$cbmk_release" = "y" ] || cbmk_release="n"
 export CBMK_RELEASE="$cbmk_release"
+
+# valid values:
+# empty / not set
+# value: stable
+# value: unstable
+# e.g. export CBMK_VERSION_TYPE=stable
+set | grep CBMK_VERSION_TYPE 1>/dev/null 2>/dev/null && \
+    release_type="$CBMK_VERSION_TYPE"
+[ -z "$release_type" ] || [ "$release_type" = "stable" ] || \
+    [ "$release_type" = "unstable" ] || release_type=""
+export CBMK_VERSION_TYPE="$release_type"
 
 tmpdir_was_set="y"
 set | grep TMPDIR 1>/dev/null 2>/dev/null || tmpdir_was_set="n"
