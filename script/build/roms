@@ -176,7 +176,7 @@ skip_board()
 	fi
 
 	[ "$cbmk_release" = "y" ] && [ "$release" = "n" ] && return 0
-	[ "$cbmk_release" = "y" ] && [ "$status" = "broken" ] && return 0
+	[ "$cbmk_release" = "y" ] && [ "$status" != "broken" ] && return 1
 	[ "$cbmk_status" = "y" ] || return 1
 	[ "$status" = "stable" ] && return 1
 
