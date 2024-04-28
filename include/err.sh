@@ -5,7 +5,7 @@ export LC_COLLATE=C
 export LC_ALL=C
 
 version=""; versiondate=""; projectname=""; _nogit=""
-err="err_"; tmpdir=""; release_type=""; cbmk_status=""
+err="err_"; tmpdir=""; cbmk_status=""
 
 # if "y": a coreboot target won't be built if target.cfg says release="n"
 # (this is used to exclude certain build targets from releases)
@@ -14,17 +14,6 @@ set | grep CBMK_RELEASE 1>/dev/null 2>/dev/null || cbmk_release="n" || :
 [ -z "$cbmk_release" ] && cbmk_release="$CBMK_RELEASE"
 [ "$cbmk_release" = "n" ] || [ "$cbmk_release" = "y" ] || cbmk_release="n"
 export CBMK_RELEASE="$cbmk_release"
-
-# valid values:
-# empty / not set
-# value: stable
-# value: unstable
-# e.g. export CBMK_VERSION_TYPE=stable
-set | grep CBMK_VERSION_TYPE 1>/dev/null 2>/dev/null && \
-    release_type="$CBMK_VERSION_TYPE"
-[ -z "$release_type" ] || [ "$release_type" = "stable" ] || \
-    [ "$release_type" = "unstable" ] || release_type=""
-export CBMK_VERSION_TYPE="$release_type"
 
 # if set to n via export, status checks will be skipped during
 # all builds, and all targets will be built regardless of status.
