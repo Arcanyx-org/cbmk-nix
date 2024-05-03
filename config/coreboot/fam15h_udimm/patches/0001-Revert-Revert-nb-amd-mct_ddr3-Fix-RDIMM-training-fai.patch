@@ -1,7 +1,7 @@
-From 8f2988cba4fffef1bd4f65e123c76bf4b7a18672 Mon Sep 17 00:00:00 2001
+From 80db97601779457d5044acbd085e85f05c46575d Mon Sep 17 00:00:00 2001
 From: "D.d.P.F. Lombard" <lombard@lombards.xyz>
 Date: Sun, 7 Feb 2021 15:29:40 +0100
-Subject: [PATCH 1/6] Revert "Revert "nb/amd/mct_ddr3: Fix RDIMM training
+Subject: [PATCH 01/10] Revert "Revert "nb/amd/mct_ddr3: Fix RDIMM training
  failure on Fam15h" (fixes a bug that prevent certain RAM modules from
  booting)
 
@@ -27,5 +27,5 @@ index ddaaaab8d5..3b07786b91 100644
  		if (pDCTstat->Status & (1 << SB_Registered)) {
  			misc2 |= 1 << SubMemclkRegDly;
 -- 
-2.25.1
+2.39.2
 
