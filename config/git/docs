@@ -8,7 +8,7 @@
 }
 
 {mdfiles}{
-	rev: ec6898ff7dc643fb308b6370c8504383d5dcc239
+	rev: bed60ad131fd90c9e48fcda475e21e353466db1c
 	loc: docs/www/html
 	url: https://codeberg.org/canoeboot/cbwww
 	bkup_url: https://git.disroot.org/canoeboot/cbwww
