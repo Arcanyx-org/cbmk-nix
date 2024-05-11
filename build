@@ -143,7 +143,7 @@ mkrelease()
 	mkvdir
 	build_release
 
-	printf "DONE! Check release files under %s\n" "${vdir}"
+	printf "\n\nDONE! Check release files under %s\n" "${vdir}"
 }
 
 mkvdir()
