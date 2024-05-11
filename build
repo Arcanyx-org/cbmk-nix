@@ -119,7 +119,6 @@ usage()
 mkrelease()
 {
 	export CBMK_RELEASE="y"
-	export CBMK_STATUS="n"
 
 	vdir="release"
 	while getopts d:m: option; do

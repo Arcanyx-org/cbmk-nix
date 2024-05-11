@@ -33,8 +33,8 @@ setvars()
 	done
 	printf "%s\n" "${_setvars% }"
 }
-eval "$(setvars "" _nogit _dest board boarddir cbmk_release cbmk_status threads \
-    version versiondate projectname)"
+eval "$(setvars "" versiondate tmpdir _nogit version _dest board boarddir \
+    cbmk_release threads projectname)"
 
 # if "y": a coreboot target won't be built if target.cfg says release="n"
 # (this is used to exclude certain build targets from releases)
@@ -42,13 +42,6 @@ set | grep CBMK_RELEASE 1>/dev/null 2>/dev/null || cbmk_release="n" || :
 [ -z "$cbmk_release" ] && cbmk_release="$CBMK_RELEASE"
 [ "$cbmk_release" = "n" ] || [ "$cbmk_release" = "y" ] || cbmk_release="n"
 export CBMK_RELEASE="$cbmk_release"
-
-# if set to n via export, status checks will be skipped during
-# all builds, and all targets will be built regardless of status.
-# this replicates the old behaviour of cbmk, prior to the checks.
-set | grep CBMK_STATUS 1>/dev/null 2>/dev/null && cbmk_status="$CBMK_STATUS"
-[ "$cbmk_status" = "y" ] || [ "$cbmk_status" = "n" ] || cbmk_status="y"
-export CBMK_STATUS="$cbmk_status"
 
 set | grep TMPDIR 1>/dev/null 2>/dev/null || tmpdir_was_set="n"
 if [ "${tmpdir_was_set}" = "y" ]; then
