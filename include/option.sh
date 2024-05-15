@@ -34,7 +34,7 @@ setvars()
 	printf "%s\n" "${_setvars% }"
 }
 eval "$(setvars "" versiondate tmpdir _nogit version _dest board boarddir \
-    cbmk_release threads projectname)"
+    cbmk_release threads projectname relname)"
 
 # if "y": a coreboot target won't be built if target.cfg says release="n"
 # (this is used to exclude certain build targets from releases)
@@ -162,6 +162,8 @@ check_project()
 		eval "[ -n \"\$$p\" ] || $err \"$p unset\""
 		eval "x_ printf \"%s\\n\" \"\$$p\" > $p"
 	done
+
+	relname="${projectname}-${version}"
 	export LOCALVERSION="-${projectname}-${version%%-*}"
 }
 
@@ -171,7 +173,7 @@ mktar_release()
 	printf "%s\n" "${versiondate}" > "${1}/versiondate" || return 1
 	printf "%s\n" "${projectname}" > "${1}/projectname" || return 1
 
-	mktarball "$1" "${1}.tar.xz"
+	mktarball "$1" "${1%/*}/${relname}_${1##*/}.tar.xz"
 	x_ rm -Rf "$1"
 }
 
