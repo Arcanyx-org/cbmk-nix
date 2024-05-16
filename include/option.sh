@@ -33,34 +33,34 @@ setvars()
 	done
 	printf "%s\n" "${_setvars% }"
 }
-eval "$(setvars "" versiondate tmpdir _nogit version _dest board boarddir \
-    cbmk_release threads projectname relname)"
+eval "$(setvars "" versiondate tmpdir _nogit version board boarddir \
+    xbmk_release threads projectname relname)"
 
 # if "y": a coreboot target won't be built if target.cfg says release="n"
 # (this is used to exclude certain build targets from releases)
-set | grep CBMK_RELEASE 1>/dev/null 2>/dev/null || cbmk_release="n" || :
-[ -z "$cbmk_release" ] && cbmk_release="$CBMK_RELEASE"
-[ "$cbmk_release" = "n" ] || [ "$cbmk_release" = "y" ] || cbmk_release="n"
-export CBMK_RELEASE="$cbmk_release"
+set | grep XBMK_RELEASE 1>/dev/null 2>/dev/null || xbmk_release="n" || :
+[ -z "$xbmk_release" ] && xbmk_release="$XBMK_RELEASE"
+[ "$xbmk_release" = "n" ] || [ "$xbmk_release" = "y" ] || xbmk_release="n"
+export XBMK_RELEASE="$xbmk_release"
 
 set | grep TMPDIR 1>/dev/null 2>/dev/null || tmpdir_was_set="n"
 if [ "${tmpdir_was_set}" = "y" ]; then
-	[ "${TMPDIR%_*}" = "/tmp/cbmk" ] || tmpdir_was_set="n"
+	[ "${TMPDIR%_*}" = "/tmp/xbmk" ] || tmpdir_was_set="n"
 fi
 if [ "${tmpdir_was_set}" = "n" ]; then
 	export TMPDIR="/tmp"
-	tmpdir="$(mktemp -d -t cbmk_XXXXXXXX)"
+	tmpdir="$(mktemp -d -t xbmk_XXXXXXXX)"
 	export TMPDIR="${tmpdir}"
 else
 	export TMPDIR="${TMPDIR}"
 	tmpdir="${TMPDIR}"
 fi
 
-set | grep CBMK_THREADS 1>/dev/null 2>/dev/null && threads="$CBMK_THREADS"
+set | grep XBMK_THREADS 1>/dev/null 2>/dev/null && threads="$XBMK_THREADS"
 [ -z "$threads" ] && threads=1
 expr "X$threads" : "X-\{0,1\}[0123456789][0123456789]*$" \
     1>/dev/null 2>/dev/null || threads=1 # user specified a non-integer
-export CBMK_THREADS="$threads"
+export XBMK_THREADS="$threads"
 
 x_() {
 	[ $# -lt 1 ] || ${@} || $err "Unhandled non-zero exit: $@"; return 0
