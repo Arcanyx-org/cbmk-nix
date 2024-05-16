@@ -14,7 +14,7 @@ fi
 
 . "include/option.sh"
 
-eval "$(setvars "" script_path aur_notice vdir src_dirname srcdir _xm mode xp)"
+eval "$(setvars "" aur_notice vdir src_dirname srcdir _xm mode xp)"
 err="fail"
 
 linkpath="${0}"
@@ -47,9 +47,7 @@ initcmd()
 	case "${1}" in
 	version) printf "%s\n" "$relname" ;;
 	release) shift 1; mkrelease $@ ;;
-	*)
-		script_path="script/${1}"
-		return 0 ;;
+	*) return 0 ;;
 	esac
 	xbmk_exit 0
 }
@@ -91,8 +89,9 @@ git_init()
 
 excmd()
 {
-	[ -f "${script_path}" ] || $err "Bad command. Check $projectname docs."
-	shift 1; "$script_path" $@ || $err "excmd: ${script_path} ${@}"
+	spath="script/${1}"
+	[ -f "${spath}" ] || $err "Bad command. Check $projectname docs."
+	shift 1; "$spath" $@ || $err "excmd: ${spath} ${@}"
 }
 
 mkrelease()
