@@ -121,7 +121,7 @@ git_prep()
 prep_submodules()
 {
 	[ -f "$tmpgit/.gitmodules" ] || return 0
-	git -C "$tmpgit" submodule update --init --checkout || $err "$1: !mod"
+	git -C "$tmpgit" submodule update --init || $err "$1: !mod"
 
 	mdir="${PWD}/config/submodule/$project"
 	[ -n "$tree" ] && mdir="$mdir/$tree"
