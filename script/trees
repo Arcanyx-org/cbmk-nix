@@ -8,6 +8,7 @@ set -u -e
 
 . "include/option.sh"
 . "include/git.sh"
+. "include/deblob.sh"
 
 eval "$(setvars "" xarch cfgsdir codedir config config_name xlang mode \
     elfdir listfile project target target_dir targets tree _f target1 \
