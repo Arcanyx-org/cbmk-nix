@@ -8,7 +8,7 @@ set -u -e
 
 . "include/option.sh"
 . "include/git.sh"
-. "include/deblob.sh"
+. "include/nuke.sh"
 
 eval "$(setvars "" xarch cfgsdir cdir config config_name xlang mode makeargs \
     listfile project target target_dir targets tree _f target1 bootstrapargs \

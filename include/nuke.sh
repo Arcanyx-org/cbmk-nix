@@ -3,13 +3,13 @@
 
 # can delete from multi- and single-tree projects.
 # called from script/trees when downloading sources.
-nukeblobs()
+nuke()
 {
 	del="n"
 	pjcfgdir="${1%/}"
 	pjsrcdir="${2%/}"
 	pjsrcdir="${pjsrcdir#src/}"
-	[ ! -f "config/$pjcfgdir/blobs.list" ] && return 0
+	[ ! -f "config/$pjcfgdir/nuke.list" ] && return 0
 
 	while read -r blobfile; do
 		rmf="$(realpath "src/$pjsrcdir/$blobfile" 2>/dev/null)" || \
@@ -21,11 +21,11 @@ nukeblobs()
 		[ -e "$rmf" ] || continue
 		del="y"
 		rm -Rf "$rmf" || $err "$pjcfgdir/blobs: can't rm \"$blobfile\""
-		printf "nukeblobs %s: deleted \"%s\"\n" "$pjcfgdir" "$rmf"
-	done < "config/$pjcfgdir/blobs.list"
+		printf "nuke %s: deleted \"%s\"\n" "$pjcfgdir" "$rmf"
+	done < "config/$pjcfgdir/nuke.list"
 
 	[ "${del}" = "y" ] && return 0
-	printf "nukeblobs %s: no defined blobs exist in dir, src/%s\n" 1>&2 \
+	printf "nuke %s: no defined blobs exist in dir, src/%s\n" 1>&2 \
 	    "$pjcfgdir" "$pjsrcdir"
 	printf "(this is not an error)\n" 1>&2
 }

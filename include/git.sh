@@ -46,7 +46,7 @@ prepare_new_tree()
 	cp -R "src/$project/$project" "$tmpgit" || \
 	    $err "prepare_new_tree $project/$tree: can't make tmpclone"
 	git_prep "$PWD/$cfgsdir/$tree/patches" "src/$project/$tree" "update"
-	nukeblobs "$project/$tree" "$project/$tree"
+	nuke "$project/$tree" "$project/$tree"
 }
 
 fetch_project_repo()
@@ -64,7 +64,7 @@ fetch_project_repo()
 	rm -Rf "$tmpgit" || $err "fetch_repo: !rm -Rf $tmpgit"
 
 	for x in config/git/*; do
-		[ -f "$x" ] && nukeblobs "${x##*/}" "src/${x##*/}"; continue
+		[ -f "$x" ] && nuke "${x##*/}" "src/${x##*/}"; continue
 	done
 }
 
