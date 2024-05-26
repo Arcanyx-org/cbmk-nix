@@ -64,7 +64,7 @@ fetch_project_repo()
 	rm -Rf "$tmpgit" || $err "fetch_repo: !rm -Rf $tmpgit"
 
 	for x in config/git/*; do
- 		[ -f "$x" ] && nukeblobs "${x##*/}" "src/${x##*/}"; continue
+		[ -f "$x" ] && nukeblobs "${x##*/}" "src/${x##*/}"; continue
 	done
 }
 
