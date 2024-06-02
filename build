@@ -36,7 +36,7 @@ main()
 	done
 
 	case "${1}" in
-	version) printf "%s\n" "$relname" ;;
+	version) printf "%s\nWebsite: %s\n" "$relname" "$projectsite" ;;
 	release) shift 1; mkrelease $@ ;;
 	*)
 		[ -f "$spath" ] || $err "Bad command. Check docs."
