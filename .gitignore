@@ -2,7 +2,6 @@
 *.o
 /cbmk.err.log
 /docs/
-/cbutils/
 /util/dell-flash-unlock/dell_flash_unlock
 /TODO
 /tmp/
