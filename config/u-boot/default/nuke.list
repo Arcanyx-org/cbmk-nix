@@ -1,4 +1,4 @@
-doc/
+doc
 Licenses/r8a779x_usb3.txt
 drivers/usb/host/xhci-rcar-r8a779x_usb3_v3.h
 arch/mips/mach-octeon/include/mach/cvmx-pki-cluster.h
