@@ -1,83 +1,80 @@
-Canoeboot
+Klompboot 2
 =========
 
-Find canoeboot documentation at <https://canoeboot.org/>
+Software voor de vrijheid!
 
-The `canoeboot` project provides
-[libre](https://writefreesoftware.org/) *boot
-firmware* that initializes the hardware (e.g. memory controller, CPU,
-peripherals) on specific Intel/AMD x86 and ARM targets, which
-then starts a bootloader for your operating system. Linux/BSD are
-well-supported. It replaces proprietary BIOS/UEFI firmware. Help is available
-via [\#canoeboot IRC](https://web.libera.chat/#canoeboot)
-on [Libera](https://libera.chat/) IRC.
+This version, from the "klompboot" branch of canoeboot, is a special version
+of Canoeboot. It only builds for x86 machines, and does not have release
+scripts, so the deblobbing has also been removed. The codename for this
+version is *klompboot*. *Klompen* (plural) are wooden shoes popular in the
+Netherlands, and the name *Canoeboot* was coined because *boot* means *boat*
+in Dutch; it was going to be called Kanuboot as a joke, originally, but it
+was named Canoeboot instead. Then I thought: what might you wear while riding
+in a canoe?
 
-Canoeboot is maintained in parallel with Libreboot, by the same developer.
-Strictly speaking, it is a *fork* of Libreboot, but with a twist:
+*Klompen* enable you to walk, while a *canoe* will allow you to travel via
+many of the Netherlands' beautiful rivers. Klompen are nimble footwear, light
+and simple to use.
 
-Canoeboot is provided for the purists who absolutely wish to have no proprietary
-software of any kind. Regardless of any other firmware that exists outside of it,
-the boot flash on your system will be *entirely free software* if you install
-Canoeboot on it. That includes a complete lack of CPU microcode updates, as per
-FSF policy.
+This is klompboot *2*; the original klompboot can be found
+at <https://codeberg.org/canoeboot/cbmk/src/branch/klompboot>
 
-More specifically: Canoeboot is engineered to comply with the GNU Free System
-Distribution Guidelines. It has, as of November 2023 releases, been strictly
-audited by FSF licensing staff (Craig Topham lead the audit), and it is listed
-on the FSF's own Free Software Directory.
+As with the original klompboot, klompboot 2 is probably the dumbest thing
+you've ever seen, but it works well and it was done purely for science. It cuts
+Canoeboot right down to the very bone, seeing just how small it can get while
+still enabling you to build bootable images for x86 machines.
 
-Libreboot previously complied with that same policy, but changed to a different
-one permitting binary blobs in limited circumstances, so as to support more newer
-machines. Canoeboot is, then, a continuation of the traditional Libreboot
-project prior to that policy change. Some users still want it, so, Canoeboot
-releases are rigoriously maintained, re-basing on newer Libreboot releases over
-time, just like how, say, Trisquel, re-bases itself on each new Ubuntu release.
+Ok, what's this about?
+----------------------
 
-Project goals
-=============
+Coreboot's own build system skips downloading blobs during checkout, if
+you omit the `--checkout` argument in git submodule update. Since the release
+scripts are not there, the few blobs that coreboot overlooked shouldn't be
+a problem for FSF stans. Thus, *klompboot* could be considered a *rolling
+release* FSDG-aligned coreboot distro. Support for U-Boot and ARM could be
+re-added, but the purpose of klompboot was to be small, and most people who
+use FSDG coreboot are on GM45 thinkpads or AMD fam15h based boards anyway. The
+purpose of klompboot is to be *simple*. If you want to use the RK3399 machines,
+with U-Boot, just use regular Canoeboot or Libreboot. Similarly, the serprog
+firmware build scripts have been removed - ditto, use Libreboot/Canoeboot for
+these. The purpose of klompboot is to provide an extremely simple build system
+for building coreboot images, targeting x86 machines exclusively.
 
--   Obviously, support as much hardware as possible (within the limitations
-    imposed by GNU FSDG, and using what coreboot happens to have in its source
-    tree - Canoeboot also heavily patches coreboot, sometimes adding new
-    mainboards out-of-tree).
--   *Make coreboot easy to use*. Coreboot is notoriously difficult
-    to install, due to an overall lack of user-focused documentation
-    and support. Most people will simply give up before attempting to
-    install coreboot. Canoeboot's automated build system and user-friendly
-    installation instructions solves this problem.
+Additionally: `CONFIG_USE_BLOBS` is not enabled, on each given mainboard
+configuration. Each coreboot tree that *would* use microcode has been patched,
+as in Canoeboot proper, to never attempt adding microcode, even if told to, so
+there's no risk of that either (which, if not avoided, would either add them,
+or more likely result in a build error since `CONFIG_USE_BLOBS` is disabled).
 
-Canoeboot attempts to bridge this divide by providing a build system
-automating much of the coreboot image creation and customization.
-Secondly, the project produces documentation aimed at non-technical users.
-Thirdly, the project attempts to provide excellent user support via IRC.
+This special branch of Canoeboot was made as part of an experiment, to see how
+small the build system could become, reducing the functionality so that it is
+similar to the Libreboot 20220710 build system in function, but with the modern
+lbmk redesign based on first five lbmk audits (2023 and 2024), and with modern code
+revisions as of June 2024 - so for example, it uses GRUB 2.12.
 
-Canoeboot already comes with a payload (GRUB), flashprog and other
-needed parts. Everything is fully integrated, in a way where most of
-the complicated steps that are otherwise required, are instead done
-for the user in advance.
+The reason 20220710 was focused on, for comparison, is that the featureset of
+klompboot really is about the same as that; 20230710's release build scripts
+were much simpler, about 100 sloc for `src` and `roms` release scripts. Alas,
+Libreboot 20220710's build system was 2117 source lines, versus
+klompboot's very tight 704 lines of code, but klompboot is vastly superior
+in terms of features and quality (and actually supports 1 additional board
+in klompboot, namely the Dell Latitude E6400).
 
-You can download ROM images for your canoeboot system and install
-them without having to build anything from source. If, however, you are
-interested in building your own image, the build system makes it relatively
-easy to do so.
+704 code lines, counting `build`, `script/*/*` and `include/*` in
+the `sloccount` utility by David Wheeler.
 
-Not a coreboot fork!
---------------------
+Actually, klompboot2 has way more features now, such as support for out-of-source
+builds, and multi-tree GRUB handling. It can also download files as submodules,
+which is used to redundantly provide crossgcc tarballs, ditto git submodules;
+it can use redundant repositories per project, when submodules are needed.
 
-Canoeboot is not a fork of coreboot. Every so often, the project
-re-bases on the latest version of coreboot, by virtue of maintaining sync
-with Libreboot releases (minus un-GNU parts), with the number of custom
-patches in use minimized. Tested, *stable* (static) releases are then provided
-in Canoeboot, based on specific coreboot revisions.
+By comparison, Canoeboot cbmk is 1054 code lines (in the shell scripts that
+make the build system), on the revision that the second *klompboot* revision
+was based on, namely `4f6fbfde81f5176e5892d1c00627f8f680fd3780`.
 
-LICENSE FOR THIS README
-=======================
+This version of Canoeboot was made for fun, and will not be used officially,
+and it should not be used in production.
 
-It's just a README file. This README file is released under the terms of the
-Creative Commons Zero license, version 1.0 of the license, which you can
-read here:
-
-<https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt>
-
-The documentation in Canoeboot will use a mix of other licenses, so you should
-check that for more information.
+This readme is licensed under Creative Commons Zero 1.0, which you can find
+the text of here:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt

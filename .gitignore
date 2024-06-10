@@ -19,9 +19,7 @@
 /*.bin
 /push
 /version
-/versiondate
 /util/nvmutil/nvm
 /src/
-/CHANGELOG
 /todo.txt
 /lock

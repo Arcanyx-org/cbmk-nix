@@ -28,7 +28,7 @@ main()
 		-s) mode="savedefconfig" ;;
 		-l) mode="olddefconfig" ;;
 		-n) mode="nconfig" ;;
-		*) badcmd "invalid option '-$option'" ;;
+		*) $err "invalid option '-$option'" ;;
 		esac
 		shift; project="${OPTARG#src/}"; shift
 	done
@@ -47,19 +47,13 @@ main()
 	_cmd="build_projects"
 	singletree "$project" || _cmd="build_targets"
 	$_cmd $@
-
-	[ "$target1" = "utils" ] && [ "$project" = "coreboot" ] && return 0
-
-	[ -f "$listfile" ] || return 0
-	[ -z "$mode" ] && printf "\n\nDone! Check  %s/\n\n" "$elfdir"; return 0
 }
 
 build_projects()
 {
 	[ $# -gt 0 ] && x_ ./update trees $_f $@
 
-	[ "$mode" = "fetch" ] && [ ! -f "CHANGELOG" ] && \
-		eval "fetch_project_repo; return 0;"
+	[ "$mode" = "fetch" ] && eval "fetch_project_repo; return 0;"
 
 	load_project_config "$cfgsdir"
 	[ -f "$listfile" ] || listfile="" # optional on single-tree
@@ -87,7 +81,7 @@ build_targets()
 	# Build for all targets if no argument is given
 	[ $# -gt 0 ] && target1="$1"
 	[ "$target1" = "utils" ] && [ "$project" = "coreboot" ] && shift 1
-	targets="$(items "$cfgsdir")" || $err "Can't get options for $cfgsdir"
+	targets="$(ls -1 "$cfgsdir")" || $err "Can't get options for $cfgsdir"
 	[ $# -gt 0 ] && targets=$@
 
 	handle_targets
@@ -97,7 +91,6 @@ handle_targets()
 {
 	for x in $targets; do
 		target="$x"
-		printf "'make %s', '%s', '%s'\n" "$mode" "$project" "$target"
 		x_ handle_defconfig
 	done
 }
@@ -123,8 +116,7 @@ handle_defconfig()
 handle_src_tree()
 {
 	target_dir="$cfgsdir/$target"
-	[ "$mode" = "fetch" ] && [ ! -f "CHANGELOG" ] && \
-		eval "fetch_project_trees; return 1;"
+	[ "$mode" = "fetch" ] && eval "fetch_project_trees; return 1;"
 
 	load_project_config "$target_dir"
 	x_ mkdir -p "$elfdir/$target"
@@ -135,7 +127,6 @@ handle_src_tree()
 	if [ ! -d "$cdir" ]; then
 		if [ "$mode" = "distclean" ] || \
 		    [ "$mode" = "crossgcc-clean" ]; then
-			printf "Directory %s missing; skip\n" "$cdir" 1>&2
 			return 1
 		fi
 		x_ ./update trees -f "$project" "$target"
@@ -220,10 +211,7 @@ handle_makefile()
 
 	_copy=".config"
 	[ "$mode" = "savedefconfig" ] && _copy="defconfig"
-	[ "${mode%config}" = "$mode" ] || x_ cp "$cdir/$_copy" "$config"
-
-	[ -e "$cdir/.git" ] && [ "$project" = "u-boot" ] && \
-	    [ "$mode" = "distclean" ] && x_ git -C "$cdir" clean -fdx; return 0
+	[ "${mode%config}" = "$mode" ] || x_ cp "$cdir/$_copy" "$config"; return
 }
 
 run_make_command()
@@ -233,7 +221,7 @@ run_make_command()
 	check_makefile "$cdir" || return 1
 
 	[ "$project" = "coreboot" ] && [ -z "$mode" ] && x_ \
-		printf "%s\n" "${version%%-*}" > "$cdir/.coreboot-version" \
+		printf "69\n" > "$cdir/.coreboot-version" \
 		    && makeargs="$makeargs $cbmakeargs"
 
 	make -C "$cdir" $mode -j$threads $makeargs || $err "!mk $cdir $mode"

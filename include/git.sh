@@ -2,7 +2,7 @@
 # Copyright (c) 2020-2021,2023-2024 Leah Rowe <leah@libreboot.org>
 # Copyright (c) 2022 Caleb La Grange <thonkpeasant@protonmail.com>
 
-eval "$(setvars "" _target rev _xm loc url bkup_url depend tree_depend xtree \
+eval "$(setvars "" _target rev loc url bkup_url depend tree_depend xtree \
     mdir subhash subrepo subrepo_bkup subfile subfile_bkup)"
 
 fetch_project_trees()
@@ -11,7 +11,9 @@ fetch_project_trees()
 	[ ! -d "src/$project/$project" ] && x_ mkdir -p "src/$project" \
 	    && fetch_project_repo "$project"
 	fetch_config
-	e "src/$project/$tree" d || prepare_new_tree; return 0
+	e "src/$project/$tree" d || git_prep "src/$project/$project" \
+	    "src/$project/$project" "$PWD/$cfgsdir/$tree/patches" \
+	    "src/$project/$tree" "update"; return 0
 }
 
 fetch_config()
@@ -20,7 +22,6 @@ fetch_config()
 	eval "$(setvars "" xtree tree_depend)"
 	while true; do
 		eval "$(setvars "" rev tree)"
-		_xm="fetch_config $project/$_target"
 		load_target_config "$_target"
 		[ "$_target" = "$tree" ] && break
 		_target="$tree"
@@ -32,19 +33,10 @@ fetch_config()
 load_target_config()
 {
 	[ -f "$cfgsdir/$1/target.cfg" ] || $err "$1: target.cfg missing"
-	[ -f "$cfgsdir/$1/seen" ] && $err "$_xm cfg: infinite loop in trees"
+	[ -f "$cfgsdir/$1/seen" ] && $err "cfg: infinite loop in trees"
 
 	. "$cfgsdir/$1/target.cfg" || $err "load_target_config !$cfgsdir/$1"
 	touch "$cfgsdir/$1/seen" || $err "load_config $cfgsdir/$1: !mk seen"
-}
-
-prepare_new_tree()
-{
-	printf "Creating %s tree %s (%s)\n" "$project" "$tree" "$_target"
-
-	git_prep "src/$project/$project" "src/$project/$project" \
-	    "$PWD/$cfgsdir/$tree/patches" "src/$project/$tree" "update"
-	nuke "$project/$tree" "$project/$tree"
 }
 
 fetch_project_repo()
@@ -58,24 +50,15 @@ fetch_project_repo()
 	[ -n "$xtree" ] && [ ! -d "src/coreboot/$xtree" ] && \
 		x_ ./update trees -f coreboot "$xtree"
 	[ -z "$depend" ] || for d in $depend ; do
-		printf "'%s' needs dependency '%s'; grabbing '%s' now\n" \
-		    "$project" "$d" "$d"
 		x_ ./update trees -f $d
 	done
 	clone_project
-
-	for x in config/git/*; do
-		[ -f "$x" ] && nuke "${x##*/}" "src/${x##*/}" 2>/dev/null; \
-		    continue
-	done
 }
 
 clone_project()
 {
 	loc="${loc#src/}"
 	loc="src/$loc"
-
-	printf "Downloading project '%s' to '%s'\n" "$project" "$loc"
 	e "$loc" d && return 0
 
 	remkdir "${tmpgit%/*}"
@@ -96,9 +79,6 @@ git_prep()
 
 	[ "$project" = "coreboot" ] && [ -n "$xtree" ] && [ $# -gt 2 ] && \
 	    [ "$xtree" != "$tree" ] && link_crossgcc "$_loc"
-
-	[ "$xbmk_release" = "y" ] && [ "$_loc" != "src/$project/$project" ] \
-	    && rmgit "$tmpgit"
 
 	move_repo "$_loc"
 }
@@ -174,14 +154,4 @@ move_repo()
 {
 	[ "$1" = "${1%/*}" ] || x_ mkdir -p "${1%/*}"
 	mv "$tmpgit" "$1" || $err "git_prep: !mv $tmpgit $1"
-}
-
-# can delete from multi- and single-tree projects.
-# called from script/trees when downloading sources.
-nuke()
-{
-	e "config/${1%/}/nuke.list" f missing || while read -r nukefile; do
-		rmf="src/${2%/}/$nukefile" && [ -L "$rmf" ] && continue
-		e "$rmf" e missing || rm -Rf "$rmf" || $err "!rm $rmf, ${2%/}"
-	done < "config/${1%/}/nuke.list"; return 0
 }

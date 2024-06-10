@@ -13,133 +13,30 @@ set -u -e
 seavgabiosrom="elf/seabios/default/libgfxinit/vgabios.bin"
 grub_background="background1280x800.png"
 cfgsdir="config/coreboot"
-picosrc="src/pico-serprog"
-picosdk="src/pico-sdk"
-stm32src="src/stm32-vserprog"
 
-# Disable all payloads by default.
-# target.cfg files have to specifically enable [a] payload(s)
-pv="payload_uboot payload_grub_withseabios payload_seabios payload_memtest t"
-pv="$pv payload_seabios_withgrub payload_seabios_grubonly payload_grub mt86bin"
+pv="payload_grub_withseabios payload_seabios t"
+pv="$pv payload_seabios_withgrub payload_seabios_grubonly payload_grub"
 v="romdir cbrom initmode displaymode cbcfg targetdir tree keymaps release"
-v="$v grub_timeout ubdir board grub_scan_disk uboot_config grubtree grubelf"
-eval "$(setvars "n" $pv serprog)"
-eval "$(setvars "" $v boards _displaymode _payload _keyboard all targets \
-    serprog_boards_dir _scandisk)"
+v="$v grub_timeout board grub_scan_disk grubtree grubelf"
+eval "$(setvars "n" $pv) $(setvars "" $v)"
 
 main()
 {
-	while [ $# -gt 0 ]; do
-		case "$1" in
-		list) x_ items config/coreboot; return 0 ;;
-		serprog) serprog="y"; shift 1; break ;;
-		-d) _displaymode="$2" ;;
-		-p) _payload="$2" ;;
-		-k) _keyboard="$2" ;;
-		-s) _scandisk="$2" ;;
-		*)
-			[ "$1" = "all" ] && all="y"
-			boards="$1 $boards"
-			shift && continue ;;
-		esac
-		shift 2
-	done
-
-	if [ "$serprog" = "y" ]; then
-		handle_serprog $@; return 0
-	else
-		[ "$all" != "y" ] || boards="$(items config/coreboot)" || \
-			$err "Cannot generate list of boards for building"
-		for x in $boards; do
-			[ -d "config/coreboot/$x/config" ] && \
-				handle_coreboot_target "$x"; continue
-		done
-	fi
-
-	x="directories"
-	[ "$xbmk_release" = "y" ] && x="archives"
-
-	[ -z "$targets" ] && $err "No ROM images were compiled"
-	printf "\nROM images available in these %s:\n" "$x"
-	eval "printf \"$targets\""
-	printf "^^ ROM images available in these %s.\n\n" "$x"
-
-	printf "DO NOT flash images from elf/ - please use bin/ instead.\n"
-}
-
-handle_serprog()
-{
-	[ -z "${1+x}" ] && badcmd
-	[ "$1" != "rp2040" ] && [ "$1" != "stm32" ] && $err "bad command"
-	if [ "$1" = "rp2040" ]; then
-		serprog_boards_dir="$picosdk/src/boards/include/boards"
-		[ -d "$picosrc" ] || x_ ./update trees -f "pico-serprog"
-	elif [ "$1" = "stm32" ]; then
-		serprog_boards_dir="$stm32src/boards"
-		[ -d "$stm32src" ] || x_ ./update trees -f "stm32-vserprog"
-	fi
-	x_ mkdir -p "bin/serprog_$1"
-
-	if [ $# -gt 1 ] && [ "$2" = "list" ]; then
-		list_serprog_boards "$serprog_boards_dir"
-		return 0
-	elif [ $# -gt 1 ]; then
-		build_${1}_rom "$2"
-	else
-		list_serprog_boards "$serprog_boards_dir" | \
-			while read -r board; do
-				build_${1}_rom "$board"
-			done
-	fi
-
-	[ "$xbmk_release" = "y" ] && mkrom_tarball "bin/serprog_$1"; return 0
-}
-
-build_rp2040_rom()
-{
-	board="$1"
-	printf "Building pico-serprog for %s\n" "$board"
-	x_ cmake -DPICO_BOARD="$board" -DPICO_SDK_PATH="$picosdk" \
-	    -B "$picosrc/build" "$picosrc"
-	x_ cmake --build "$picosrc/build"
-	x_ mv "$picosrc/build/pico_serprog.uf2" \
-	   "bin/serprog_rp2040/serprog_$board.uf2"
-	printf "output to bin/serprog_rp2040/serprog_%s.uf2\n" "$board"
-}
-
-build_stm32_rom()
-{
-	board="$1"
-	printf "Building stm32-vserprog for %s\n" "$board"
-	x_ make -C "$stm32src" libopencm3-just-make BOARD=$board
-	x_ make -C "$stm32src" BOARD=$board
-	x_ mv "$stm32src/stm32-vserprog.hex" \
-	   "bin/serprog_stm32/serprog_$board.hex"
-	printf "output to bin/serprog_stm32/serprog_%s.hex\n" "$board"
-}
-
-list_serprog_boards()
-{
-	basename -a -s .h "$1/"*.h || $err "$1: can't list boards"
+	[ $# -lt 1 ] && for x in config/coreboot/*; do
+		[ -e "$x" ] && handle_coreboot_target "${x##*/}"; continue
+	done && return 0
+	handle_coreboot_target $@
 }
 
 handle_coreboot_target()
 {
 	eval "$(setvars "n" $pv) $(setvars "" $v)"
 	grub_background="background1280x800.png"
-	board="$1"
+	board="${1%% *}"
 
-	configure_target
-	[ "$board" = "$tree" ] && return 0
-	[ "$xbmk_release" = "y" ] && [ "$release" = "n" ] && return 0
-
-	build_payloads
-	build_target_mainboard
-
-	[ -d "bin/$board" ] || return 0
-	[ "$xbmk_release" = "y" ] || targets="* bin/$board\n$targets"
-	[ "$xbmk_release" = "y" ] && mkrom_tarball "bin/$board" && \
-	    targets="* bin/${relname}_$board.tar.xz\n$targets"; return 0
+	configure_target && [ "$board" != "$tree" ] && build_payloads && \
+	    build_target_mainboard && [ $# -gt 1 ] && shift 1 && \
+	    handle_coreboot_target $boards; return 0
 }
 
 configure_target()
@@ -150,33 +47,12 @@ configure_target()
 	# Override the above defaults using target.cfg
 	. "$targetdir/target.cfg"
 
-	[ -n "$_scandisk" ] && grub_scan_disk="$_scandisk"
-	[ -z "$grub_scan_disk" ] && grub_scan_disk="nvme ahci ata"
-
-	eval "$(setvars "" _ata _ahci _nvme _grub_scan_disk)"
-
-	for _disk in $grub_scan_disk; do
-		[ "$_disk" != "nvme" ] && [ "$_disk" != "ahci" ] && \
-		    [ "$_disk" != "ata" ] && _grub_scan_disk="nvme ahci ata" \
-		    && break
-
-		[ -n "$_ata" ] && [ "$_disk" = "ata" ] && continue
-		[ -n "$_ahci" ] && [ "$_disk" = "ahci" ] && continue
-		[ -n "$_nvme" ] && [ "$_disk" = "nvme" ] && continue
-
-		eval "_$_disk=\"$_disk\""
-		_grub_scan_disk="$_grub_scan_disk $_disk"
-	done
-	[ -z "$_grub_scan_disk" ] && _grub_scan_disk="nvme ahci ata"
-	grub_scan_disk="${_grub_scan_disk# }"
+	[ -z "$grub_scan_disk" ] && grub_scan_disk="ahci ata"
 
 	[ -n "$grubtree" ] || grubtree="default"
 	grubelf="elf/grub/$grubtree/payload/grub.elf"
 
 	[ -z "$tree" ] && $err "$board: tree not defined"
-
-	[ "$payload_memtest" != "y" ] && payload_memtest="n"
-	[ "$(uname -m)" = "x86_64" ] || payload_memtest="n"
 
 	[ "$payload_grub_withseabios" = "y" ] && payload_grub="y"
 	[ "$payload_grub_withseabios" = "y" ] && \
@@ -188,19 +64,7 @@ configure_target()
 	# The reverse logic must not be applied. If SeaBIOS-with-GRUB works,
 	# that doesn't mean GRUB-with-SeaBIOS will, e.g. VGA ROM execution
 	[ "$payload_grub" != "y" ] && [ "$payload_seabios" != "y" ] && \
-	    [ "$payload_uboot" != "y" ] && $err "'$board' defines no payload"
-
-	[ "$payload_uboot" != "n" ] && [ "$payload_uboot" != "y" ] && \
-		payload_uboot="n"
-	[ "$payload_uboot" = "y" ] && [ -z "$uboot_config" ] && \
-		uboot_config="default"
-
-	# Override all payload directives with cmdline args
-	[ -z "$_payload" ] && return 0
-	eval "$(setvars "n" payload_grub payload_memtest payload_seabios \
-	    payload_seabios_withgrub payload_uboot payload_grub_withseabios \
-	    payload_seabios_grubonly)"
-	eval "payload_$_payload=y"
+	    $err "'$board' defines no payload"; return 0
 }
 
 build_payloads()
@@ -213,15 +77,10 @@ build_payloads()
 
 	[ -f "$cbfstool" ] || x_ ./update trees -b coreboot utils $tree
 
-	mt86bin="elf/memtest86plus/memtest.bin"
-	[ "$payload_memtest" != "y" ] || [ -f "$mt86bin" ] || \
-		x_ ./update trees -b memtest86plus
-
 	[ "$payload_seabios" = "y" ] && x_ ./update trees -b seabios
 	if [ "$payload_grub" = "y" ] || [ "$payload_seabios_withgrub" = "y" ] \
 	    || [ "$payload_seabios_grubonly" = "y" ]; then build_grub_payload
 	fi
-	[ "$payload_uboot" = "y" ] && build_uboot_payload; return 0
 }
 
 build_grub_payload()
@@ -229,21 +88,8 @@ build_grub_payload()
 	for keymapfile in "$grubdata/keymap/"*.gkb; do
 		[ -f "$keymapfile" ] && keymaps="$keymaps $keymapfile"
 	done
-	[ -z "$_keyboard" ] || [ -f "$grubdata/keymap/$_keyboard.gkb" ] || \
-		$err "build_grub_payload: $_keyboard layout not defined"
-	[ -n "$_keyboard" ] && keymaps="$grubdata/keymap/$_keyboard.gkb"
 
 	[ -f "$grubelf" ] || x_ ./update trees -b grub $grubtree; return 0
-}
-
-build_uboot_payload()
-{
-	x_ ./update trees -b u-boot $board
-	ubdir="elf/u-boot/$board/$uboot_config"
-	ubootelf="$ubdir/u-boot.elf"
-	[ ! -f "$ubootelf" ] && [ -f "$ubdir/u-boot" ] && \
-		ubootelf="$ubdir/u-boot"
-	[ -f "$ubootelf" ] || $err "$board: Can't find u-boot"; return 0
 }
 
 build_target_mainboard()
@@ -255,7 +101,6 @@ build_target_mainboard()
 		hmode="vesafb"
 		[ "$initmode" = "vgarom" ] || hmode="corebootfb"
 		modes="$hmode txtmode"
-		[ -z "$_displaymode" ] || modes="$_displaymode"
 		for y in $modes; do
 			displaymode="$y"
 			[ "$initmode" = "normal" ] && \
@@ -281,13 +126,9 @@ build_roms()
 	cbrom="$(mktemp -t coreboot_rom.XXXXXXXXXX)"
 	x_ cp "$_cbrom" "$cbrom"
 
-	[ "$payload_memtest" != "y" ] || x_ "$cbfstool" "$cbrom" add-payload \
-	    -f "$mt86bin" -n img/memtest -c lzma
 	[ "$payload_seabios" = "y" ] && build_seabios_roms
 	[ "$payload_grub" != "y" ] || x_ build_grub_roms "$cbrom" "grub"
-	[ "$payload_uboot" = "y" ] || return 0
 	x_ cp "$_cbrom" "$cbrom"
-	build_uboot_roms
 }
 
 build_seabios_roms()
@@ -402,38 +243,8 @@ mkSeabiosRom() {
 	printf "%s\n" "$tmprom"
 }
 
-build_uboot_roms()
-{
-	tmprom="$(mkUbootRom "$cbrom" "fallback/payload")" || \
-	    $err "build_uboot_roms $board: could not create tmprom"
-	newrom="$romdir/uboot_payload_${board}_${initmode}_$displaymode.rom"
-	x_ cprom "$tmprom" "$newrom"
-	x_ rm -f "$tmprom"
-}
-
-# make a rom in /tmp/ and then print the path of that ROM
-mkUbootRom() {
-	_cbrom="$1"
-	_uboot_cbfs_path="$2"
-
-	_ubdir="elf/u-boot/$board/$uboot_config"
-	_ubootelf="$_ubdir/u-boot.elf"
-	[ -f "$_ubootelf" ] || _ubootelf="$_ubdir/u-boot"
-	[ -f "$_ubootelf" ] || $err "mkUbootRom: $board: cant find u-boot"
-
-	tmprom="$(mktemp -t coreboot_rom.XXXXXXXXXX)"
-
-	x_ cp "$_cbrom" "$tmprom"
-	x_ "$cbfstool" "$tmprom" add-payload -f "$_ubootelf" \
-	    -n "$_uboot_cbfs_path" -c lzma
-
-	printf "%s\n" "$tmprom"
-}
-
 cprom()
 {
-	printf "Creating target image: %s\n" "$2"
-
 	x_ mkdir -p "${2%/*}"
 	x_ cp "$1" "$2"
 }
