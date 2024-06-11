@@ -61,10 +61,8 @@ configure_target()
 	[ "$payload_seabios_grubonly" = "y" ] && payload_seabios="y"
 	[ "$payload_seabios_grubonly" = "y" ] && payload_seabios_withgrub="y"
 
-	# The reverse logic must not be applied. If SeaBIOS-with-GRUB works,
-	# that doesn't mean GRUB-with-SeaBIOS will, e.g. VGA ROM execution
 	[ "$payload_grub" != "y" ] && [ "$payload_seabios" != "y" ] && \
-	    $err "'$board' defines no payload"; return 0
+	    return 1; return 0
 }
 
 build_payloads()
