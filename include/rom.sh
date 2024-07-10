@@ -55,6 +55,8 @@ mkvendorfiles()
 check_coreboot_utils()
 {
 	for util in cbfstool ifdtool; do
+		[ -f "elf/$util/$1/$util" ] && continue
+
 		utilelfdir="elf/$util/$1"
 		utilsrcdir="src/coreboot/$1/util/$util"
 
