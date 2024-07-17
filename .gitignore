@@ -1,6 +1,7 @@
 *~
 *.o
 /cbmk.err.log
+/repo/
 /docs/
 /util/dell-flash-unlock/dell_flash_unlock
 /TODO
