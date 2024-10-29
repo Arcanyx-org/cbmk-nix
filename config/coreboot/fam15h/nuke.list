@@ -23,3 +23,7 @@ src/vendorcode/cavium/bdk/libbdk-hal/if/bdk-if-phy-vetesse.c
 src/vendorcode/intel/fsp1_0/baytrail/absf/minnowmax_1gb.absf
 src/vendorcode/intel/fsp1_0/baytrail/absf/minnowmax_2gb.absf
 src/vendorcode/amd/agesa/f12/Proc/GNB/Nb/Family/LN/F12NbSmuFirmware.h
+3rdparty/vboot/tests/preamble_tests/data/dummy_bootloader.bin
+3rdparty/vboot/tests/devkeys/firmware_bmpfv.bin
+3rdparty/vboot/tests/futility/data_fmap.bin
+3rdparty/vboot/tests/futility/data_fmap3.bin
