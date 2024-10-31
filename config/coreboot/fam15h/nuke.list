@@ -27,3 +27,7 @@ src/vendorcode/amd/agesa/f12/Proc/GNB/Nb/Family/LN/F12NbSmuFirmware.h
 3rdparty/vboot/tests/devkeys/firmware_bmpfv.bin
 3rdparty/vboot/tests/futility/data_fmap.bin
 3rdparty/vboot/tests/futility/data_fmap3.bin
+./fam15h/3rdparty/vboot/tests/devkeys-pkc/firmware_bmpfv.bin
+./fam15h/src/vendorcode/amd/agesa/f12/Proc/CPU/Family/0x12/F12MicrocodePatch03000027.c
+./fam15h/src/vendorcode/amd/agesa/f12/Proc/CPU/Family/0x12/F12MicrocodePatch03000002.c
+./fam15h/src/vendorcode/amd/agesa/f12/Proc/CPU/Family/0x12/F12MicrocodePatch0300000e.c
