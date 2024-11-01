@@ -1,7 +1,7 @@
-From 7d63d1b21650238300250f7408335d650447c3d6 Mon Sep 17 00:00:00 2001
+From ff1c1618fbdca6d53aa348c5970069ba1bae1de6 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Fri, 3 May 2024 06:24:49 +0100
-Subject: [PATCH 2/2] Never download blobs, even if USE_BLOBS=y
+Subject: [PATCH 5/7] Never download blobs, even if USE_BLOBS=y
 
 same idea as my never-microcode patches. i maintain
 canoeboot and i like to re-use the same configs from
