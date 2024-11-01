@@ -1,7 +1,7 @@
-From f0ede0cbf8cf33f77e91348dd46bee61dc0a2ccf Mon Sep 17 00:00:00 2001
+From daab6d19049c57f869a6867ad8b626d16490c749 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Thu, 12 Oct 2023 01:20:23 +0100
-Subject: [PATCH 16/16] never enable cpu microcode, even if told to
+Subject: [PATCH 17/18] never enable cpu microcode, even if told to
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---
@@ -10,10 +10,10 @@ Signed-off-by: Leah Rowe <leah@libreboot.org>
  2 files changed, 86 deletions(-)
 
 diff --git a/src/cpu/Makefile.mk b/src/cpu/Makefile.mk
-index b1c1b1bb3e..571cd1d0e5 100644
+index af2402742f..5850458e4c 100644
 --- a/src/cpu/Makefile.mk
 +++ b/src/cpu/Makefile.mk
-@@ -11,61 +11,6 @@ subdirs-$(CONFIG_ARCH_X86) += x86
+@@ -10,61 +10,6 @@ subdirs-$(CONFIG_ARCH_X86) += x86
  subdirs-$(CONFIG_CPU_QEMU_X86) += qemu-x86
  subdirs-$(CONFIG_CPU_POWER9) += power9
  
@@ -116,5 +116,5 @@ index a86a22e6d6..edca120c14 100644
 -
  endif # CONFIG_UPDATE_IMAGE
 -- 
-2.39.2
+2.39.5
 

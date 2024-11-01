@@ -1,7 +1,7 @@
-From c7d9dcec39fbda870b7cddbeb87771bac0fb68b8 Mon Sep 17 00:00:00 2001
+From 75d7b3c2b8e05d6e70b12cc58fb6285cacd5cf48 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Fri, 3 May 2024 06:24:49 +0100
-Subject: [PATCH 1/1] Never download blobs, even if USE_BLOBS=y
+Subject: [PATCH 18/18] Never download blobs, even if USE_BLOBS=y
 
 same idea as my never-microcode patches. i maintain
 canoeboot and i like to re-use the same configs from
@@ -17,10 +17,10 @@ Signed-off-by: Leah Rowe <info@minifree.org>
  1 file changed, 15 deletions(-)
 
 diff --git a/Makefile.mk b/Makefile.mk
-index 87c6bcb247..3747eaa556 100644
+index e9ad2ccbb2..aa0e64205f 100644
 --- a/Makefile.mk
 +++ b/Makefile.mk
-@@ -222,21 +222,6 @@ $(info Updating git submodules.)
+@@ -230,21 +230,6 @@ $(info Updating git submodules.)
  forgetthis:=$(shell git submodule update --init $(quiet_errors))
  # Checkout Cmocka repository
  forgetthis:=$(shell git submodule update --init --checkout 3rdparty/cmocka $(quiet_errors))
@@ -43,5 +43,5 @@ index 87c6bcb247..3747eaa556 100644
  COREBOOT_EXPORTS += UPDATED_SUBMODULES
  
 -- 
-2.39.2
+2.39.5
 
