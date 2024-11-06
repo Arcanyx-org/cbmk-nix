@@ -1,4 +1,4 @@
-From ff1c1618fbdca6d53aa348c5970069ba1bae1de6 Mon Sep 17 00:00:00 2001
+From ec2357e3cb95a5ec7300ec421af4680b9272fa4f Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Fri, 3 May 2024 06:24:49 +0100
 Subject: [PATCH 5/7] Never download blobs, even if USE_BLOBS=y

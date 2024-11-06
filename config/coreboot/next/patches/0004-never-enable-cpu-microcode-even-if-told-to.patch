@@ -1,4 +1,4 @@
-From 268e6e585e38493fcb772b4bea967023fdaca413 Mon Sep 17 00:00:00 2001
+From 6c9b5421abc3f7a34693a90964360b3807d483c3 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Thu, 12 Oct 2023 01:20:23 +0100
 Subject: [PATCH 4/7] never enable cpu microcode, even if told to

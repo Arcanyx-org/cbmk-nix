@@ -1,4 +1,4 @@
-From 015cb964c94d46a2d06bf3add34031e2be40b260 Mon Sep 17 00:00:00 2001
+From ba08e8459f527d9ab740344e0f4f50d1e2762359 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 17 Apr 2023 15:49:57 +0100
 Subject: [PATCH 7/7] GM45-type CPUs: don't enable alternative SMRR

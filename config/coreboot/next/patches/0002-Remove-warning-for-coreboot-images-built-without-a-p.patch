@@ -1,4 +1,4 @@
-From bfe4ae1951bf43f3f4a8512c16bbc10a55397461 Mon Sep 17 00:00:00 2001
+From 9bf803206c27f52503b4c9e4424c79c7218ced32 Mon Sep 17 00:00:00 2001
 From: Nicholas Chin <nic.c3.14@gmail.com>
 Date: Fri, 12 May 2023 19:55:15 -0600
 Subject: [PATCH 2/7] Remove warning for coreboot images built without a

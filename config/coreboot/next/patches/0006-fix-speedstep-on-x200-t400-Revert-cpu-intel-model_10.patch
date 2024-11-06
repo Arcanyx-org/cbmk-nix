@@ -1,4 +1,4 @@
-From eabfef6cdd2d10e8c5097839fb24a65d8ffedaed Mon Sep 17 00:00:00 2001
+From 9fc60e34ed05ebbcafc1bcd9370a80701dedf716 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Wed, 1 Dec 2021 02:53:00 +0000
 Subject: [PATCH 6/7] fix speedstep on x200/t400: Revert
