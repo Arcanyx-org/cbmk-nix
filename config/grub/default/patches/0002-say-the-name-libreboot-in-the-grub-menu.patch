@@ -16,7 +16,7 @@ index bd4431000..300f55fe1 100644
    grub_term_cls (term);
  
 -  msg_formatted = grub_xasprintf (_("GNU GRUB  version %s"), PACKAGE_VERSION);
-+  msg_formatted = grub_xasprintf (_("Canoeboot 20241102 release, based on coreboot.    https://canoeboot.org/"));
++  msg_formatted = grub_xasprintf (_("Canoeboot 20241207 release, based on coreboot.    https://canoeboot.org/"));
    if (!msg_formatted)
      return;
  
