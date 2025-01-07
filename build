@@ -11,6 +11,7 @@ if [ "./${0##*/}" != "${0}" ] || [ ! -f "build" ] || [ -L "build" ]; then
 fi
 
 . "include/lib.sh"
+. "include/inject.sh"
 
 eval "`setvars "" vdir src_dirname srcdir mode xp ser`"
 err="fail"
@@ -28,6 +29,7 @@ main()
 
 	case "${spath#script/}" in
 	version) printf "%s\nWebsite: %s\n" "$relname" "$projectsite" ;;
+	inject) shift 1; xbmk_inject "$@" ;;
 	release) shift 1; mkrelease "$@" ;;
 	roms)
 		[ $# -gt 1 ] && [ "$2" = "serprog" ] && \
