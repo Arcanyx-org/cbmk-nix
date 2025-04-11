@@ -7,7 +7,7 @@ cbcfgsdir="config/coreboot"
 hashfiles="vendorhashes blobhashes" # used to detect and error out
 			# if running on an archive that needs vendor files
 dontflash="!!! AN ERROR OCCURED! Do NOT flash these images !!!"
-tmpromdel="`pwd`/tmp/DO_NOT_FLASH"
+tmpromdel="$xbmkpath/tmp/DO_NOT_FLASH"
 
 cv="CONFIG_GBE_BIN_PATH CONFIG_IFD_BIN_PATH"
 
