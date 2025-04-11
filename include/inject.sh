@@ -113,22 +113,11 @@ readcfg()
 
 readkconfig()
 {
-	check_defconfig "$boarddir" 1>"$TMPDIR/vendorcfg.list" && return 1
-
-	rm -f "$TMPDIR/tmpcbcfg" || $err "!rm $TMPDIR/tmpcbcfg - $dontflash"
-	while read -r cbcfgfile; do
-		for cbc in $cv; do
-			rm -f "$TMPDIR/tmpcbcfg2" || \
-			    $err "!rm $TMPDIR/tmpcbcfg2 - $dontflash"
-			grep "$cbc" "$cbcfgfile" 1>"$TMPDIR/tmpcbcfg2" \
-			    2>/dev/null || :
-			[ -f "$TMPDIR/tmpcbcfg2" ] || continue
-			cat "$TMPDIR/tmpcbcfg2" >> "$TMPDIR/tmpcbcfg" || \
-			    $err "!cat $TMPDIR/tmpcbcfg2 - $dontflash"
-		done
-	done < "$TMPDIR/vendorcfg.list"
-
-	eval "`setcfg "$TMPDIR/tmpcbcfg"`"; :
+	x_ rm -f "$TMPDIR/cbcfg"
+	cbcfg="`check_defconfig "$boarddir"`" || for cbc in $cv; do
+		grep "$cbc" "$cbcfg" 1>>"$TMPDIR/cbcfg" 2>/dev/null || :
+	done
+	eval "`setcfg "$TMPDIR/cbcfg" 1`"
 }
 
 patch_release_roms()
