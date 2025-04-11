@@ -29,7 +29,8 @@ xbmk_inject()
 	err="fail_inject"
 	remkdir "$tmpromdel"
 
-	set +u +e; [ $# -lt 1 ] && $err "No options specified. - $dontflash"
+	set +u +e
+	[ $# -lt 1 ] && $err "No options specified. - $dontflash"
 	eval "`setvars "" new_mac xchanged`"
 
 	# randomise the MAC address by default

@@ -34,8 +34,12 @@ main()
 
 	case "${spath#script/}" in
 	version) printf "%s\nWebsite: %s\n" "$relname" "$projectsite" ;;
-	inject) shift 1; xbmk_inject "$@" ;;
-	release) shift 1; mkrelease "$@" ;;
+	release)
+		shift 1
+		mkrelease "$@" ;;
+	xbmk_inject)
+		shift 1
+		xbmk_inject "$@" ;;
 	roms)
 		if [ $# -gt 1 ] && [ "$2" = "serprog" ]; then
 			mk -b stm32-vserprog pico-serprog
