@@ -92,9 +92,8 @@ check_release()
 
 readcfg()
 {
-	if [ "$board" = "serprog_rp2040" ] || \
-	    [ "$board" = "serprog_stm32" ] || \
-	    [ "$board" = "serprog_pico" ]; then
+	if [ "$board" = "serprog_rp2040" ] || [ "$board" = "serprog_stm32" ] \
+	    || [ "$board" = "serprog_pico" ]; then
 		printf "'%s' is a serprog firmware archive.\n" "$archive" 1>&2
 		return 1
 	fi
