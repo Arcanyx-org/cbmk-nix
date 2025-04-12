@@ -29,15 +29,12 @@ main()
 
 	case "$1" in
 	version) printf "%s\nWebsite: %s\n" "$relname" "$projectsite" ;;
-	release)
+	release|inject)
+		cmd="xbmk_$1" && [ "$1" = "release" ] && cmd="mkrelease"
 		shift 1
-		mkrelease "$@" ;;
-	inject)
-		shift 1
-		xbmk_inject "$@" ;;
-	-*)
-		rval=1 ;;
-	*) $err "bad command"
+		$cmd "$@" ;;
+	-*) rval=1 ;;
+	*) $err "bad command" ;;
 	esac
 	set -u -e # some commands disable them. turn them on!
 	return $rval
