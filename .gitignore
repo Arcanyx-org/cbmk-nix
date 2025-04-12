@@ -22,6 +22,8 @@
 /push
 /version
 /versiondate
+/.version
+/.versiondate
 /util/nvmutil/nvm
 /src/
 /CHANGELOG
