@@ -34,16 +34,13 @@ xbmk_inject()
 	[ $# -lt 1 ] && $err "No options specified. - $dontflash"
 	eval "`setvars "" new_mac xchanged`"
 
-	# randomise the MAC address by default
-	# TODO: support setting CBFS MAC address for GA-G41M-ES2L
+	archive="$1";
 	new_mac="??:??:??:??:??:??"
 
-	archive="$1";
 	[ $# -gt 1 ] && case "$2" in
 	setmac)
 		[ $# -gt 2 ] && new_mac="$3" && \
-		    [ -z "$new_mac" ] && $err \
-		    "You set an empty MAC address string" ;;
+		    [ -z "$new_mac" ] && $err "Empty MAC address specified" ;;
 	*) $err "Unrecognised inject mode: '$2'"
 	esac
 
@@ -66,8 +63,7 @@ xbmk_inject()
 		printf "You may now extract '%s' and flash images from it.\n" \
 		    "$archive"
 
-	err="$_olderr"
-	return 0
+	err="$_olderr"; :
 }
 
 check_release()
