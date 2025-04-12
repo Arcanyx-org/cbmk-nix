@@ -21,7 +21,7 @@ fail_inject()
 	    rm -Rf "$tmpromdel" || :
 	printf "\n\n%s\n\n" "$dontflash" 1>&2
 	printf "WARNING: File '%s' was NOT modified.\n\n" "$archive" 1>&2
-	$err "$1"
+	err_ "$1"
 }
 
 xbmk_inject()
