@@ -26,7 +26,6 @@ fail_inject()
 
 xbmk_inject()
 {
-	_olderr="$err"
 	err="fail_inject"
 	remkdir "$tmpromdel"
 
@@ -50,12 +49,8 @@ xbmk_inject()
 		patch_release_roms
 	fi
 
-	[ "$xchanged" != "y" ] && \
-		printf "\nArchive '%s' was *NOT* modified.\n" "$archive"
-	[ "$xchanged" = "y" ] && \
-		printf "\nArchive '%s' successfully %s.\n" "$archive" "$xtype"
-
-	err="$_olderr"; :
+	[ "$xchanged" != "y" ] && printf "\n'%s' *NOT* modified.\n" "$archive"
+	[ "$xchanged" = "y" ] && printf "\n'%s' %s.\n" "$archive" "$xtype"; :
 }
 
 check_release()
@@ -118,22 +113,20 @@ patch_release_roms()
 		    "'$archive': vendorfile insertion unsupported; $dontflash"
 	done
 
-	[ -z "$new_mac" ] || modify_mac_addresses || printf \
-	    "\nNo GbE region defined for '%s'\n" "$board" 1>&2
+	[ -z "$new_mac" ] || modify_mac || printf "\nGbE not defined\n" 1>&2
 
 	[ "$xchanged" = "y" ] || rm -Rf "$tmpromdel" || :
 	[ "$xchanged" = "y" ] || return 0
 	(
-		cd "${tmpromdir%"/bin/$board"}" || \
-		    $err "Can't cd '${tmpromdir%"/bin/$board"}'; $dontflash"
-		mkrom_tarball "bin/$board"
+	x_ cd "${tmpromdir%"/bin/$board"}"
+	mkrom_tarball "bin/$board"
 	) || $err "Cannot re-generate '$archive' - $dontflash"
 
 	mv "${tmpromdir%"/bin/$board"}/bin/${relname}_${board}.tar.xz" \
 	    "$archive" || $err "'$archive' -> Can't overwrite - $dontflash"; :
 }
 
-modify_mac_addresses()
+modify_mac()
 {
 	[ -n "$CONFIG_GBE_BIN_PATH" ] || return 1
 
