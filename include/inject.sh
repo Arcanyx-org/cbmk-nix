@@ -44,37 +44,27 @@ xbmk_inject()
 	*) $err "Unrecognised inject mode: '$2'"
 	esac
 
-	check_release "$archive" || \
-	    $err "You must run this script on a release archive. - $dontflash"
-
-	[ "$new_mac" = "restore" ] && \
-	    printf "Restoring default GbE for '$archive', board '$board'\n"
+	check_release "$archive" || $err "'$archive' is not a release archive"
 
 	if readcfg && readkconfig; then
 		patch_release_roms
 	fi
 
 	[ "$xchanged" != "y" ] && \
-		printf "\nRelease archive '%s' was *NOT* modified.\n" \
-		    "$archive" 1>&2
+		printf "\nArchive '%s' was *NOT* modified.\n" "$archive"
 	[ "$xchanged" = "y" ] && \
-		printf "\nRelease archive '%s' successfully patched.\n" \
-		    "$archive" && \
-		printf "You may now extract '%s' and flash images from it.\n" \
-		    "$archive"
+		printf "\nArchive '%s' successfully %s.\n" "$archive" "$xtype"
 
 	err="$_olderr"; :
 }
 
 check_release()
 {
-	[ -L "$archive" ] && \
-	    $err "'$archive' is a symlink, not a file - $dontflash"
+	[ -L "$archive" ] && $err "'$archive' is a symlink. $dontflash"
 	e "$archive" f missing && return 1
 
 	archivename="`basename "$archive"`"
-	[ -z "$archivename" ] && \
-	    $err "Cannot determine archive file name - $dontflash"
+	[ -z "$archivename" ] && $err "Can't determine archive name. $dontflash"
 
 	case "$archivename" in
 	*_src.tar.xz)
@@ -97,8 +87,7 @@ readcfg()
 	boarddir="$cbcfgsdir/$board"
 
 	eval "`setcfg "$boarddir/target.cfg"`"
-	chkvars tree
-	x_ ./mk -d coreboot "$tree"
+	chkvars tree && x_ ./mk -d coreboot "$tree"
 
 	cbdir="src/coreboot/$tree"
 	cbfstool="elf/cbfstool/$tree/cbfstool"
@@ -120,6 +109,7 @@ readkconfig()
 patch_release_roms()
 {
 	tmpromdir="tmp/DO_NOT_FLASH/bin/$board"
+
 	remkdir "${tmpromdir%"/bin/$board"}"
 	x_ tar -xf "$archive" -C "${tmpromdir%"/bin/$board"}"
 
