@@ -147,9 +147,7 @@ modify_mac_addresses()
 {
 	[ -n "$CONFIG_GBE_BIN_PATH" ] || return 1
 
-	x_ mkdir -p tmp
-	e tmp/gbe && x_ e tmp/gbe f
-	x_ cp "${CONFIG_GBE_BIN_PATH##*../}" tmp/gbe
+	x_ mkdir -p tmp && x_ cp "${CONFIG_GBE_BIN_PATH##*../}" tmp/gbe
 
 	if [ "$new_mac" != "restore" ]; then
 		x_ make -C util/nvmutil
