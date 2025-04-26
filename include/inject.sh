@@ -9,6 +9,7 @@ hashfiles="vendorhashes blobhashes" # used to detect and error out
 dontflash="!!! AN ERROR OCCURED! Do NOT flash these images !!!"
 tmpromdel="$xbmkpwd/tmp/DO_NOT_FLASH"
 nvm="util/nvmutil/nvm"
+ifdtool="elf/ifdtool/default/ifdtool"
 
 cv="CONFIG_GBE_BIN_PATH CONFIG_IFD_BIN_PATH"
 
