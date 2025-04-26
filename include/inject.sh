@@ -24,7 +24,7 @@ fail_inject()
 	err_ "$1"
 }
 
-xbmk_inject()
+inject()
 {
 	err="fail_inject"
 	remkdir "$tmpromdel"
