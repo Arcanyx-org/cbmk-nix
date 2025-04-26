@@ -13,6 +13,7 @@ if [ "./${0##*/}" != "${0}" ] || [ ! -f "mk" ] || [ -L "mk" ]; then
 fi
 
 . "include/init.sh"
+. "include/lib.sh"
 . "include/inject.sh"
 
 eval "`setvars "" vdir src_dirname srcdir mode`"
