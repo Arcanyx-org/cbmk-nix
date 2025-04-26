@@ -15,7 +15,7 @@ fi
 . "include/lib.sh"
 . "include/inject.sh"
 
-eval "`setvars "" vdir src_dirname srcdir mode xp ser`"
+eval "`setvars "" vdir src_dirname srcdir mode`"
 
 main()
 {
