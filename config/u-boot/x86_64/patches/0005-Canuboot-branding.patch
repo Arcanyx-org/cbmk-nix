@@ -18,7 +18,7 @@ index 84831915a2..318dbf8b8b 100644
  	ret |= scene_obj_set_pos(scn, OBJ_MENU, MARGIN_LEFT, 100);
  	ret |= scene_txt_str(scn, "title", OBJ_MENU_TITLE, STR_MENU_TITLE,
 -			     "U-Boot - Boot Menu", NULL);
-+	    "Canoeboot 25.04 Corny Calamity (U-Boot menu): https://Canoeboot.org/", NULL);
++	    "Canoeboot 25.04 rev1 (U-Boot menu): https://Canoeboot.org/", NULL);
  	ret |= scene_menu_set_title(scn, OBJ_MENU, OBJ_PROMPT);
  
  	logo = video_get_u_boot_logo();
