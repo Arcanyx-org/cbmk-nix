@@ -16,6 +16,7 @@ fi
 
 . "include/init.sh"
 . "include/inject.sh"
+. "include/rom.sh"
 
 eval "`setvars "" vdir src_dirname srcdir mode`"
 
