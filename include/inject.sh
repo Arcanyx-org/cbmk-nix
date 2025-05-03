@@ -131,12 +131,9 @@ modify_mac()
 {
 	[ -n "$CONFIG_GBE_BIN_PATH" ] || return 1
 
-	x_ mkdir -p tmp && x_ cp "${CONFIG_GBE_BIN_PATH##*../}" tmp/gbe
-
-	if [ "$new_mac" != "restore" ]; then
-		x_ make -C util/nvmutil
-		x_ "$nvm" tmp/gbe setmac "$new_mac"
-	fi
+	x_ cp "${CONFIG_GBE_BIN_PATH##*../}" tmp/gbe
+	[ "$new_mac" != "restore" ] && x_ make -C util/nvmutil && \
+	    x_ "$nvm" tmp/gbe setmac "$new_mac"
 
 	fe_ newmac "$tmpromdir" -maxdepth 1 -type f -name "*.rom"
 
