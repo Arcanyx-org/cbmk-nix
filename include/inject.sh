@@ -27,7 +27,6 @@ fail_inject()
 
 inject()
 {
-	xbmk_err="fail_inject"
 	remkdir "$tmpromdel"
 
 	set +u +e
