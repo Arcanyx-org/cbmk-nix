@@ -16,15 +16,6 @@ cv="CONFIG_GBE_BIN_PATH CONFIG_IFD_BIN_PATH"
 eval "`setvars "" tree new_mac archive boarddir rom cbdir xchanged \
     tmpromdir IFD_platform ifdprefix xromsize $cv`"
 
-fail_inject()
-{
-	[ -L "$tmpromdel" ] || [ ! -d "$tmpromdel" ] || \
-	    rm -Rf "$tmpromdel" || :
-	printf "\n\n%s\n\n" "$dontflash" 1>&2
-	printf "WARNING: File '%s' was NOT modified.\n\n" "$archive" 1>&2
-	err_ "$1"
-}
-
 inject()
 {
 	remkdir "$tmpromdel"
