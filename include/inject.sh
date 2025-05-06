@@ -16,18 +16,8 @@ cv="CONFIG_GBE_BIN_PATH CONFIG_IFD_BIN_PATH"
 eval "`setvars "" tree new_mac archive boarddir rom cbdir xchanged \
     tmpromdir IFD_platform ifdprefix xromsize $cv`"
 
-fail_inject()
-{
-	[ -L "$tmpromdel" ] || [ ! -d "$tmpromdel" ] || \
-	    rm -Rf "$tmpromdel" || :
-	printf "\n\n%s\n\n" "$dontflash" 1>&2
-	printf "WARNING: File '%s' was NOT modified.\n\n" "$archive" 1>&2
-	err_ "$1"
-}
-
 inject()
 {
-	xbmk_err="fail_inject"
 	remkdir "$tmpromdel"
 
 	set +u +e
@@ -99,10 +89,15 @@ readcfg()
 readkconfig()
 {
 	x_ rm -f "$xbmktmp/cbcfg"
-	cbcfg="`check_defconfig "$boarddir"`" || for cbc in $cv; do
-		grep "$cbc" "$cbcfg" 1>>"$xbmktmp/cbcfg" 2>/dev/null || :
-	done
+	fe_ scankconfig "$boarddir/config" -type f
 	eval "`setcfg "$xbmktmp/cbcfg" 1`"
+}
+
+scankconfig()
+{
+	for cbc in $cv; do
+		grep "$cbc" "$1" 1>>"$xbmktmp/cbcfg" 2>/dev/null || :
+	done
 }
 
 patch_release_roms()
