@@ -23,13 +23,14 @@ main()
 	case "$cmd" in
 	version) printf "%s\nWebsite: %s\n" "$relname" "$projectsite" ;;
 	release|inject) $cmd "$@" ;;
-	-*) return 1 ;;
+	-*) return 0 ;;
 	*) err "bad command" ;;
 	esac
 	set -u -e # some commands disable them. turn them on!
+	return 1
 }
 
-main "$@" && exit 0
+main "$@" || exit 0
 
 . "include/git.sh"
 . "include/tree.sh"
