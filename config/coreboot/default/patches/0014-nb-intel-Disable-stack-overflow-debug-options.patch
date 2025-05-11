@@ -1,7 +1,7 @@
-From 89ff8618d58145da97f74eb9425cf2c776a5ad6b Mon Sep 17 00:00:00 2001
+From e68c87fa081630afed2278598eb5d695d3250770 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 21 Apr 2025 02:58:47 +0100
-Subject: [PATCH 14/24] nb/intel/*: Disable stack overflow debug options
+Subject: [PATCH 14/33] nb/intel/*: Disable stack overflow debug options
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---

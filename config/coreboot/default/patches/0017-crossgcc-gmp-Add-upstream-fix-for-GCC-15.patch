@@ -1,7 +1,7 @@
-From 25ffcf3465efcfe8e4cd202709bf8ff7ae63a61e Mon Sep 17 00:00:00 2001
+From 776dfe8e55bb42bc8e4b0957b7304dcdfeb0e8d8 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Tue, 29 Apr 2025 21:15:22 +0100
-Subject: [PATCH 17/24] crossgcc/gmp: Add upstream fix for GCC 15
+Subject: [PATCH 17/33] crossgcc/gmp: Add upstream fix for GCC 15
 
 See:
 https://gmplib.org/list-archives/gmp-devel/2025-January/006279.html
