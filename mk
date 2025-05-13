@@ -15,7 +15,7 @@ fi
 . "include/inject.sh"
 . "include/rom.sh"
 . "include/release.sh"
-. "include/git.sh"
+. "include/get.sh"
 
 main()
 {
