@@ -1,7 +1,7 @@
-From b465428d3a8498e94cf13ff2b5e3998e345a7adb Mon Sep 17 00:00:00 2001
+From 1fa06bb08dd694663015a4c5905ef5130175318d Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Thu, 12 Oct 2023 01:20:23 +0100
-Subject: [PATCH 21/24] never enable cpu microcode, even if told to
+Subject: [PATCH 21/33] never enable cpu microcode, even if told to
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---

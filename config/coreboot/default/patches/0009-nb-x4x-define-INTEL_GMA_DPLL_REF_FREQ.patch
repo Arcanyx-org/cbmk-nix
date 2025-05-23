@@ -1,7 +1,7 @@
-From 3811764dd7b0ee92f8c8a07730d21f838d3c6362 Mon Sep 17 00:00:00 2001
+From 1a15320c491c9fa76ae9963f01f4fcd14607e8e9 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Mon, 12 Aug 2024 02:15:24 +0100
-Subject: [PATCH 09/24] nb/x4x: define INTEL_GMA_DPLL_REF_FREQ
+Subject: [PATCH 09/33] nb/x4x: define INTEL_GMA_DPLL_REF_FREQ
 
 set it to 96MHz. fixes the following build error when
 building for x4x boards e.g. gigabyte ga-g41m-es2l:

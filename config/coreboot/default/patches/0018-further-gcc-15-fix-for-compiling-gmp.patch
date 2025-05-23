@@ -1,7 +1,7 @@
-From 06cc374f21f2811a27b69847e87f922b46cc0400 Mon Sep 17 00:00:00 2001
+From 13fc6eca8aa7fb342215482aee706c1086c207af Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Tue, 29 Apr 2025 23:13:42 +0100
-Subject: [PATCH 18/24] further gcc-15 fix for compiling gmp
+Subject: [PATCH 18/33] further gcc-15 fix for compiling gmp
 
 same as the previous fix, but we needed to apply
 the exact same change to the configure file, in
