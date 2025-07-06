@@ -1,7 +1,7 @@
-From 8634082865570d741a0fc01abf615e37b8c20526 Mon Sep 17 00:00:00 2001
+From 5dab868333ddf4267011079a96625b7b273a18ef Mon Sep 17 00:00:00 2001
 From: persmule <persmule@gmail.com>
 Date: Sun, 31 Oct 2021 23:33:26 +0000
-Subject: [PATCH 02/33] lenovo/t400: Enable all SATA ports
+Subject: [PATCH 02/30] lenovo/t400: Enable all SATA ports
 
 There are 2 SATA ports on the chassis of t400(s), but at least one dock for
 t400 contains a port for (P/S)ATA device, and t400s has a eSATA port on its
