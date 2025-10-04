@@ -9,7 +9,7 @@ help2man innoextract libftdi libgpiod libjaylink libpciaccess libusb nasm \
 ncurses openssl p7zip ccache less libx86 \
 pandoc parted pciutils perl perl-libwww python python-setuptools rsync \
 sharutils subversion swig texinfo ttf-dejavu unzip wget xz zlib mtools \
-bdf-unifont pcf-unifont psf-unifont \
+bdf-unifont pcf-unifont psf-unifont unarchiver \
 "
 
 aur_notice="mipsel-linux-gnu-binutils mipsel-linux-gnu-gcc"
