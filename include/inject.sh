@@ -58,7 +58,9 @@ inject()
 
 	check_release
 	if check_target; then
-		patch_release || return 0
+		if ! patch_release; then
+			return 0
+		fi
 	fi
 	if [ "$xchanged" = "y" ]; then
 		remktar
