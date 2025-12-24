@@ -16,7 +16,7 @@ index de9a3f961..1fabb9c86 100644
    grub_term_cls (term);
  
 -  msg_formatted = grub_xasprintf (_("GNU GRUB  version %s"), PACKAGE_VERSION);
-+  msg_formatted = grub_xasprintf (_("Canoeboot 25.06 Onerous Olive (GRUB menu): https://canoeboot.org/"));
++  msg_formatted = grub_xasprintf (_("Canoeboot 26.01 RC1 Thrifty Tomato (GRUB menu): https://canoeboot.org/"));
    if (!msg_formatted)
      return;
  
