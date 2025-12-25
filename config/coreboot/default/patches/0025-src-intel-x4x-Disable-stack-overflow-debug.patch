@@ -1,7 +1,7 @@
-From c9b9463cf133d422735177cd00894c446de04a7f Mon Sep 17 00:00:00 2001
+From 0664236dc63f5c8f22830a58f50f40c523f0c8eb Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 6 Jan 2025 01:53:53 +0000
-Subject: [PATCH 25/30] src/intel/x4x: Disable stack overflow debug
+Subject: [PATCH 25/37] src/intel/x4x: Disable stack overflow debug
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---
@@ -9,7 +9,7 @@ Signed-off-by: Leah Rowe <leah@libreboot.org>
  1 file changed, 9 insertions(+)
 
 diff --git a/src/northbridge/intel/x4x/Kconfig b/src/northbridge/intel/x4x/Kconfig
-index 1803ef5733..7129aabf72 100644
+index 069fa0244d..8c70344846 100644
 --- a/src/northbridge/intel/x4x/Kconfig
 +++ b/src/northbridge/intel/x4x/Kconfig
 @@ -32,6 +32,15 @@ config ECAM_MMCONF_BUS_NUMBER
@@ -29,5 +29,5 @@ index 1803ef5733..7129aabf72 100644
  config DOMAIN_RESOURCE_32BIT_LIMIT
  	default 0xfec00000
 -- 
-2.39.5
+2.47.3
 

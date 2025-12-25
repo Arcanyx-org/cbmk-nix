@@ -1,7 +1,7 @@
-From 41245c1132e42825f13b02a1e179f74d575b51d5 Mon Sep 17 00:00:00 2001
+From ba8c02169c1e6efe152ad7af783950f5307faf1e Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 17 Apr 2023 15:49:57 +0100
-Subject: [PATCH 28/30] GM45-type CPUs: don't enable alternative SMRR
+Subject: [PATCH 35/37] GM45-type CPUs: don't enable alternative SMRR
 
 This reverts the changes in coreboot revision:
 df7aecd92643d207feaf7fd840f8835097346644
@@ -169,5 +169,5 @@ index 535fb8fae7..f7b05facd2 100644
  	configure_c_states();
  
 -- 
-2.39.5
+2.47.3
 

@@ -1,7 +1,7 @@
-From ae5c651ae4e1a9f39f03b1481d01037cb18ce435 Mon Sep 17 00:00:00 2001
+From a593646701f90e203c402d48d8a48316a6cfe0de Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Sat, 2 Mar 2024 22:51:09 +0000
-Subject: [PATCH 09/30] nb/intel/haswell: make IOMMU a runtime option
+Subject: [PATCH 10/37] nb/intel/haswell: make IOMMU a runtime option
 
 When I tested graphics cards on a coreboot port for Dell
 OptiPlex 9020 SFF, I could not use a graphics card unless
@@ -288,5 +288,5 @@ index e47deb5da6..1a7e0b1076 100644
  	if (capid0_a & VTD_DISABLE)
  		return;
 -- 
-2.39.5
+2.47.3
 

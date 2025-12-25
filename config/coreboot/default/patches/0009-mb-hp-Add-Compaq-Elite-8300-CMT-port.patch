@@ -1,7 +1,7 @@
-From 1ab1db8ce8d068b81f87960ab557dd70b91fdbdb Mon Sep 17 00:00:00 2001
+From 17744af17685bbda87e3f36bd99ac76d5374dcd8 Mon Sep 17 00:00:00 2001
 From: Riku Viitanen <riku.viitanen@protonmail.com>
 Date: Sat, 23 Dec 2023 19:02:10 +0200
-Subject: [PATCH 08/30] mb/hp: Add Compaq Elite 8300 CMT port
+Subject: [PATCH 09/37] mb/hp: Add Compaq Elite 8300 CMT port
 
 Based on autoport and Z220 SuperIO code.
 
@@ -868,5 +868,5 @@ index 0000000000..8dbd95ef96
 +	.enable_dev = mainboard_enable,
 +};
 -- 
-2.39.5
+2.47.3
 

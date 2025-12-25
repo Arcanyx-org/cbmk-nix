@@ -1,7 +1,7 @@
-From d8ab9077b07bad008fad84f98d3c9e0a2e161522 Mon Sep 17 00:00:00 2001
+From 92c0e2d67976f4a024123d1365aec57e99e27d22 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Sun, 5 Nov 2023 11:41:41 +0000
-Subject: [PATCH 07/30] dell/e6430: use ME Soft Temporary Disable
+Subject: [PATCH 08/37] dell/e6430: use ME Soft Temporary Disable
 
 i overlooked this. it's set on other boards.
 
@@ -26,5 +26,5 @@ index 2a5b30f2b7..279415dfd1 100644
 -me_state=Normal
 +me_state=Disabled
 -- 
-2.39.5
+2.47.3
 

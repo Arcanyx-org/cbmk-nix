@@ -1,7 +1,7 @@
-From 7f59f3199f33a0b33d93e204db8d903f2727320f Mon Sep 17 00:00:00 2001
+From 360b61949e0c263fc36576399d181c93fffe5a29 Mon Sep 17 00:00:00 2001
 From: Nicholas Chin <nic.c3.14@gmail.com>
 Date: Wed, 30 Oct 2024 20:55:25 -0600
-Subject: [PATCH 24/30] mb/dell/optiplex_780: Add USFF variant
+Subject: [PATCH 24/37] mb/dell/optiplex_780: Add USFF variant
 
 Change-Id: I3aa21c743749f4a11a2501f4c121316bd2f1a103
 Signed-off-by: Nicholas Chin <nic.c3.14@gmail.com>
@@ -322,5 +322,5 @@ index 0000000000..555b1c1f5c
 +	end
 +end
 -- 
-2.39.5
+2.47.3
 
