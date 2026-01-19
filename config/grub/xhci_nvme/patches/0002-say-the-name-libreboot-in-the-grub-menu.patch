@@ -1,4 +1,4 @@
-From f87a74e198cea4ee79051fc789a06ad3695ad1db Mon Sep 17 00:00:00 2001
+From d073d6a6d3c63a2b37df754bb890f88482ef2a75 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Sat, 19 Nov 2022 16:30:24 +0000
 Subject: [PATCH 02/26] say the name canoeboot, in the grub menu
@@ -16,7 +16,7 @@ index de9a3f961..1fabb9c86 100644
    grub_term_cls (term);
  
 -  msg_formatted = grub_xasprintf (_("GNU GRUB  version %s"), PACKAGE_VERSION);
-+  msg_formatted = grub_xasprintf (_("Canoeboot 26.01 RC1 Thrifty Tomato (GRUB menu): https://canoeboot.org/"));
++  msg_formatted = grub_xasprintf (_("Canoeboot 26.01 RC2 Magnanimous Max (GRUB menu): https://libreboot.org/"));
    if (!msg_formatted)
      return;
  
