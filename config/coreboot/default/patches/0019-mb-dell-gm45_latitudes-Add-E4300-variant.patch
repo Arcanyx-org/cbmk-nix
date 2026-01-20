@@ -1,4 +1,4 @@
-From f22cfcd59d538d9a46709f0a6a9e3127ce73c95f Mon Sep 17 00:00:00 2001
+From 74a0948a5959f57a101b0c7bdfe5c1e2e3fef2e1 Mon Sep 17 00:00:00 2001
 From: Nicholas Chin <nic.c3.14@gmail.com>
 Date: Thu, 26 Sep 2024 19:51:25 -0600
 Subject: [PATCH 19/37] mb/dell/gm45_latitudes: Add E4300 variant

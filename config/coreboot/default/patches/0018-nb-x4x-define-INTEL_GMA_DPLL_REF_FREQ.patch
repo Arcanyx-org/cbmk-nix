@@ -1,4 +1,4 @@
-From 35bb8c5fd56d97cb75f2b9ffd42c82e96522e41d Mon Sep 17 00:00:00 2001
+From f99e26ba6ffb128d6ee542749dbb6faa437fe680 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Mon, 12 Aug 2024 02:15:24 +0100
 Subject: [PATCH 18/37] nb/x4x: define INTEL_GMA_DPLL_REF_FREQ

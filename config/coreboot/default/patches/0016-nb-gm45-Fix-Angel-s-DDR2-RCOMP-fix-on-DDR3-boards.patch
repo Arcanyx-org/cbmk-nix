@@ -1,4 +1,4 @@
-From 509b5dc924f316063e6c8ea9265a6dc03a688e26 Mon Sep 17 00:00:00 2001
+From 660066c36c188dee0f2243dc415ae3d61d2c1195 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Tue, 6 Aug 2024 00:50:24 +0100
 Subject: [PATCH 16/37] nb/gm45: Fix Angel's DDR2 RCOMP fix on DDR3 boards

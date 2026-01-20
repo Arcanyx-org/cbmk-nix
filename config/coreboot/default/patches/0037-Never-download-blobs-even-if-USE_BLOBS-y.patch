@@ -1,4 +1,4 @@
-From bc519cf604f18acd94773bdf66b9c2e8987a404a Mon Sep 17 00:00:00 2001
+From 9d4a62e6da5263ae0ae83fc157899747e7df3c01 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Fri, 3 May 2024 06:24:49 +0100
 Subject: [PATCH 37/37] Never download blobs, even if USE_BLOBS=y
@@ -17,7 +17,7 @@ Signed-off-by: Leah Rowe <info@minifree.org>
  1 file changed, 15 deletions(-)
 
 diff --git a/Makefile.mk b/Makefile.mk
-index 3616f4fe68..b70fdfa471 100644
+index 37ab075185..eab797f01d 100644
 --- a/Makefile.mk
 +++ b/Makefile.mk
 @@ -234,21 +234,6 @@ $(info Updating git submodules.)

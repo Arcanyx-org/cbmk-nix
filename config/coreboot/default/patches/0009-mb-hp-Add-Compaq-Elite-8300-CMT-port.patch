@@ -1,4 +1,4 @@
-From 17744af17685bbda87e3f36bd99ac76d5374dcd8 Mon Sep 17 00:00:00 2001
+From 6d45d8bc600a7df9c2c7a46c81feaf7b14474a9a Mon Sep 17 00:00:00 2001
 From: Riku Viitanen <riku.viitanen@protonmail.com>
 Date: Sat, 23 Dec 2023 19:02:10 +0200
 Subject: [PATCH 09/37] mb/hp: Add Compaq Elite 8300 CMT port

@@ -1,4 +1,4 @@
-From 88be8d09f282b16a526fcd99766d8cf80a1b45c3 Mon Sep 17 00:00:00 2001
+From 5e2220ad37b134445442daf27f3a34d66bc90d48 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Wed, 2 Mar 2022 21:50:01 +0000
 Subject: [PATCH 04/37] set me_state=Disabled on all cmos.default files!

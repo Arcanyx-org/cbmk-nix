@@ -1,4 +1,4 @@
-From e7b205351bddb5bba8d5c17aecc004df5ae86f43 Mon Sep 17 00:00:00 2001
+From cc8065ca493ec5a9f4c490c00118e09780b6f24e Mon Sep 17 00:00:00 2001
 From: Alper Nebi Yasak <alpernebiyasak@gmail.com>
 Date: Thu, 22 Jun 2023 16:44:27 +0300
 Subject: [PATCH 07/37] HACK: Disable coreboot related BL31 features

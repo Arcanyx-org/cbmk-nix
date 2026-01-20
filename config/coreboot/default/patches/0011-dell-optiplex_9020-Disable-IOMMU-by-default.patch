@@ -1,4 +1,4 @@
-From d8808453d02f40a33da49646a5ce9ba2ab59e0f1 Mon Sep 17 00:00:00 2001
+From 4c9df4f0aa025a708907e14d0a571e1d006abcb5 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Sat, 2 Mar 2024 23:00:09 +0000
 Subject: [PATCH 11/37] dell/optiplex_9020: Disable IOMMU by default

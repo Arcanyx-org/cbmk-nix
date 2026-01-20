@@ -1,4 +1,4 @@
-From 000f3a04fd87ca36e0ef8bfbda668abc9ab08ca8 Mon Sep 17 00:00:00 2001
+From 6d8b6cb86655162f3bc91e7f88f2d1fb798ac957 Mon Sep 17 00:00:00 2001
 From: Angel Pons <th3fanbus@gmail.com>
 Date: Mon, 10 May 2021 22:40:59 +0200
 Subject: [PATCH 15/37] nb/intel/gm45: Make DDR2 raminit work

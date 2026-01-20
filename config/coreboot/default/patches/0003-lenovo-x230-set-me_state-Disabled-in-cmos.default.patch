@@ -1,4 +1,4 @@
-From 983b9260cf6cd5e70ed55277a03be5ec03f2c565 Mon Sep 17 00:00:00 2001
+From 49f90aec4a13afba6581ad230489c0194f60476c Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 3 Jan 2022 19:06:22 +0000
 Subject: [PATCH 03/37] lenovo/x230: set me_state=Disabled in cmos.default

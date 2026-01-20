@@ -1,4 +1,4 @@
-From d49368c32c5277e6efeb58f75e3514f5f1ed14bb Mon Sep 17 00:00:00 2001
+From 7e1d250e4a92f3b25ef81246fdc9f7d003d62785 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Thu, 12 Oct 2023 01:20:23 +0100
 Subject: [PATCH 36/37] never enable cpu microcode, even if told to
@@ -6,8 +6,8 @@ Subject: [PATCH 36/37] never enable cpu microcode, even if told to
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---
  src/cpu/Makefile.mk           | 54 -----------------------------------
- src/cpu/intel/fit/Makefile.mk | 50 --------------------------------
- 2 files changed, 104 deletions(-)
+ src/cpu/intel/fit/Makefile.mk | 47 ------------------------------
+ 2 files changed, 101 deletions(-)
 
 diff --git a/src/cpu/Makefile.mk b/src/cpu/Makefile.mk
 index 2ab8727562..a6525e8e90 100644
@@ -72,10 +72,10 @@ index 2ab8727562..a6525e8e90 100644
 -cpu_microcode_blob.bin-COREBOOT-position := $(CONFIG_CPU_MICROCODE_CBFS_LOC)
 -endif
 diff --git a/src/cpu/intel/fit/Makefile.mk b/src/cpu/intel/fit/Makefile.mk
-index 2729c0a6ae..da1beb56e6 100644
+index 4a01449e4e..d5e4eaf918 100644
 --- a/src/cpu/intel/fit/Makefile.mk
 +++ b/src/cpu/intel/fit/Makefile.mk
-@@ -23,53 +23,3 @@ $(call add_intermediate, set_fit_ptr, $(IFITTOOL))
+@@ -27,50 +27,3 @@ $(call add_intermediate, set_fit_ptr, $(IFITTOOL))
  	$(IFITTOOL) -f $< -F -n intel_fit -r $(BB_FIT_REGION) -c
  
  FIT_ENTRY=$(call strip_quotes, $(CONFIG_INTEL_TOP_SWAP_FIT_ENTRY_FMAP_REG))
@@ -101,7 +101,7 @@ index 2729c0a6ae..da1beb56e6 100644
 -ifneq ($(FIT_ENTRY),)
 -	$(IFITTOOL) -f $< -A -n $(FIT_ENTRY) -t 1 -s $(CONFIG_CPU_INTEL_NUM_FIT_ENTRIES) $(TS_OPTIONS) -r $(TS_FIT_REGION)
 -endif # FIT_ENTRY
--	$(IFITTOOL) -f $< -a -n cpu_microcode_blob.bin -t 1 -s $(CONFIG_CPU_INTEL_NUM_FIT_ENTRIES) $(TS_OPTIONS) -r $(TS_FIT_REGION) -R COREBOOT
+-	$(IFITTOOL) -f $< -a -n cpu_microcode_blob.bin -t 1 -s $(CONFIG_CPU_INTEL_NUM_FIT_ENTRIES) $(TS_OPTIONS) -r $(TS_FIT_REGION) -R $(TS_MCU_REGION)
 -
 -cbfs-files-y += intel_fit_ts
 -intel_fit_ts-file := fit_table.c:struct
@@ -121,10 +121,7 @@ index 2729c0a6ae..da1beb56e6 100644
 -
 -$(call add_intermediate, add_pbp_fit, set_fit_ptr $(IFITTOOL))
 -	@printf "    UPDATE-FIT Platform Boot Policy binary\n"
--	$(IFITTOOL) -f $< -a -n pbp.bin -t 4 -s $(CONFIG_CPU_INTEL_NUM_FIT_ENTRIES) -r COREBOOT
--ifeq ($(CONFIG_INTEL_TOP_SWAP_SEPARATE_REGIONS),y)
--	$(IFITTOOL) -f $< -a -n pbp.bin -t 4 -s $(CONFIG_CPU_INTEL_NUM_FIT_ENTRIES) -r COREBOOT_TS
--endif
+-	$(IFITTOOL) -f $< -a -n pbp.bin -t 4 -s $(CONFIG_CPU_INTEL_NUM_FIT_ENTRIES) -r $(CBFS_REGIONS)
 -
 -endif # CONFIG_HAVE_PBP_BIN
 -

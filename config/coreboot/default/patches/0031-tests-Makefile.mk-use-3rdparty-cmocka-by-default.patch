@@ -1,4 +1,4 @@
-From 743ed9e338cf3a41d6679c44bdfca0b908adcdbf Mon Sep 17 00:00:00 2001
+From 28573968a7128dcae4679445b65aa1b6395f08c0 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Sat, 20 Dec 2025 22:36:18 +0100
 Subject: [PATCH 31/37] tests/Makefile.mk: use 3rdparty/cmocka by default
@@ -11,7 +11,7 @@ Signed-off-by: Leah Rowe <leah@libreboot.org>
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/tests/Makefile.mk b/tests/Makefile.mk
-index f3f122dd38..33bb2a2d07 100644
+index 9e3f86a138..a5a518cd35 100644
 --- a/tests/Makefile.mk
 +++ b/tests/Makefile.mk
 @@ -25,7 +25,9 @@ TEST_LDFLAGS += --coverage

@@ -1,4 +1,4 @@
-From 5b4b853dfca4e8c348f5ba9c5b8b9535af1fb26e Mon Sep 17 00:00:00 2001
+From 23da3c66478b4449c50d15ae3b072cab60cbf7f0 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Sat, 6 Apr 2024 01:22:47 +0100
 Subject: [PATCH 12/37] nb/haswell: Fully disable iGPU when dGPU is used

@@ -1,4 +1,4 @@
-From f304767ad48c8dce682caefcbda6946947ce84bb Mon Sep 17 00:00:00 2001
+From a5dd4190e9e54a3a13807a8bb1500ad995e31aec Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 21 Apr 2025 02:58:47 +0100
 Subject: [PATCH 22/37] nb/intel/*: Disable stack overflow debug options

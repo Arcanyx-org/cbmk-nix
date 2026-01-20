@@ -1,4 +1,4 @@
-From 66493abb43fcf2d57046d76f6e8c070807a5f43b Mon Sep 17 00:00:00 2001
+From d8ac6332eefd896e68f73a9a964359c1001868f7 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Tue, 23 Dec 2025 18:46:45 +0100
 Subject: [PATCH 33/37] hp8300cmt: use legacy verb table

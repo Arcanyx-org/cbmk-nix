@@ -1,4 +1,4 @@
-From 5ea4473d8a61cb11fc2d360f0e4cbe4bab4bf94b Mon Sep 17 00:00:00 2001
+From 11c8b852c7dd92e47899dd6efce1c30bdf1dad4f Mon Sep 17 00:00:00 2001
 From: persmule <persmule@gmail.com>
 Date: Sun, 31 Oct 2021 23:33:26 +0000
 Subject: [PATCH 02/37] lenovo/t400: Enable all SATA ports
