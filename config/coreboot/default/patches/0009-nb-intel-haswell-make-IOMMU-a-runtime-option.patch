@@ -1,7 +1,7 @@
-From b05925df28a522fbdb4369ef5111aba191f5b53d Mon Sep 17 00:00:00 2001
+From ad8025a854cf96ed83895dbb3c55b9f9418218c7 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Sat, 2 Mar 2024 22:51:09 +0000
-Subject: [PATCH 10/37] nb/intel/haswell: make IOMMU a runtime option
+Subject: [PATCH 09/33] nb/intel/haswell: make IOMMU a runtime option
 
 When I tested graphics cards on a coreboot port for Dell
 OptiPlex 9020 SFF, I could not use a graphics card unless

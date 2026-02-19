@@ -1,7 +1,7 @@
-From f0fe0741c722d8f0b83baf192c02bf9630c8a285 Mon Sep 17 00:00:00 2001
+From cb81572fad2639d04f533866ec41bba658ba01fe Mon Sep 17 00:00:00 2001
 From: Nicholas Chin <nic.c3.14@gmail.com>
 Date: Fri, 3 May 2024 11:03:32 -0600
-Subject: [PATCH 13/37] ec/dell/mec5035: Add S3 suspend SMI handler
+Subject: [PATCH 12/33] ec/dell/mec5035: Add S3 suspend SMI handler
 
 This is necessary for S3 resume to work on SNB and newer Dell Latitude
 laptops. If a command isn't sent, the EC cuts power to the DIMMs,

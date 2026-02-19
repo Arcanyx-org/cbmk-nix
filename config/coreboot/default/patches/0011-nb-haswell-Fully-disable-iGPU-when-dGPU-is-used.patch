@@ -1,7 +1,7 @@
-From 23da3c66478b4449c50d15ae3b072cab60cbf7f0 Mon Sep 17 00:00:00 2001
+From 4a12ae97354f3c463e760cf63909c9e249e525fc Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Sat, 6 Apr 2024 01:22:47 +0100
-Subject: [PATCH 12/37] nb/haswell: Fully disable iGPU when dGPU is used
+Subject: [PATCH 11/33] nb/haswell: Fully disable iGPU when dGPU is used
 
 My earlier patch disabled decode *and* disabled the iGPU itself, but
 a subsequent revision disabled only VGA decode. Upon revisiting, I

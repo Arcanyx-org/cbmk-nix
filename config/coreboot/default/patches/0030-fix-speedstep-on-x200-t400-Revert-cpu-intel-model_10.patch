@@ -1,7 +1,7 @@
-From 2cb5b48dd128dfb5ff80809f669b7cec860ce750 Mon Sep 17 00:00:00 2001
+From 09d2bedb165107cad533b4cac55abf85d3013e87 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Wed, 1 Dec 2021 02:53:00 +0000
-Subject: [PATCH 34/37] fix speedstep on x200/t400: Revert
+Subject: [PATCH 30/33] fix speedstep on x200/t400: Revert
  "cpu/intel/model_1067x: enable PECI"
 
 This reverts commit 70fea013c7ebd6d85a7806748233fcfd76802f5f.

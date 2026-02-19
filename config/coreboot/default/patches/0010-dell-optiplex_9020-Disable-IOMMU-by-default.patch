@@ -1,7 +1,7 @@
-From 4c9df4f0aa025a708907e14d0a571e1d006abcb5 Mon Sep 17 00:00:00 2001
+From faa82dffe4489e59257723ad4e807af74bc42601 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Sat, 2 Mar 2024 23:00:09 +0000
-Subject: [PATCH 11/37] dell/optiplex_9020: Disable IOMMU by default
+Subject: [PATCH 10/33] dell/optiplex_9020: Disable IOMMU by default
 
 Needed to make graphics cards work. Turning it on is
 recommended if only using iGPU, otherwise leave it off

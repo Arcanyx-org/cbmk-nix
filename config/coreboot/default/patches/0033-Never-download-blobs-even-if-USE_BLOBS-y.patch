@@ -1,7 +1,7 @@
-From 9d4a62e6da5263ae0ae83fc157899747e7df3c01 Mon Sep 17 00:00:00 2001
+From 96833d58a843029f2a86542e724010c2d665aa8c Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Fri, 3 May 2024 06:24:49 +0100
-Subject: [PATCH 37/37] Never download blobs, even if USE_BLOBS=y
+Subject: [PATCH 33/33] Never download blobs, even if USE_BLOBS=y
 
 same idea as my never-microcode patches. i maintain
 canoeboot and i like to re-use the same configs from
@@ -17,7 +17,7 @@ Signed-off-by: Leah Rowe <info@minifree.org>
  1 file changed, 15 deletions(-)
 
 diff --git a/Makefile.mk b/Makefile.mk
-index 37ab075185..eab797f01d 100644
+index 5fccb4a52d..2089d430ef 100644
 --- a/Makefile.mk
 +++ b/Makefile.mk
 @@ -234,21 +234,6 @@ $(info Updating git submodules.)

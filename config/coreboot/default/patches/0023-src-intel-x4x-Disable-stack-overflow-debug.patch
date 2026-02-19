@@ -1,7 +1,7 @@
-From 7008746a33df8167b17e93b5cc25c776bb4d0a49 Mon Sep 17 00:00:00 2001
+From 26488ec352a027d47e406fead971c3cb6b318ebe Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 6 Jan 2025 01:53:53 +0000
-Subject: [PATCH 25/37] src/intel/x4x: Disable stack overflow debug
+Subject: [PATCH 23/33] src/intel/x4x: Disable stack overflow debug
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---

@@ -1,7 +1,7 @@
-From d8ac6332eefd896e68f73a9a964359c1001868f7 Mon Sep 17 00:00:00 2001
+From 17f94dca0a409b282d1b6e5069eb9e45beef2f5f Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Tue, 23 Dec 2025 18:46:45 +0100
-Subject: [PATCH 33/37] hp8300cmt: use legacy verb table
+Subject: [PATCH 29/33] hp8300cmt: use legacy verb table
 
 same as for the 780 optiplex patch
 

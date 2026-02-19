@@ -1,7 +1,7 @@
-From 349ed45cab501383b4c183b749e7a5721e7e8cf4 Mon Sep 17 00:00:00 2001
+From b3d496afc02c3a8e983f9332bc133f937bf245b1 Mon Sep 17 00:00:00 2001
 From: Nicholas Chin <nic.c3.14@gmail.com>
 Date: Fri, 12 May 2023 19:55:15 -0600
-Subject: [PATCH 06/37] Remove warning for coreboot images built without a
+Subject: [PATCH 05/33] Remove warning for coreboot images built without a
  payload
 
 I added this in upstream to prevent people from accidentally flashing

@@ -1,7 +1,7 @@
-From c1cd9ecf7836afcc63c8fed503d4c8110ba1d056 Mon Sep 17 00:00:00 2001
+From fd394ad40c143fcd3c59c2c1d0a043cda3436a3c Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Tue, 23 Dec 2025 18:41:27 +0100
-Subject: [PATCH 32/37] mb/dell/optiplex_780: use legacy HDA verb table
+Subject: [PATCH 28/33] mb/dell/optiplex_780: use legacy HDA verb table
 
 See:
 

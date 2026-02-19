@@ -1,7 +1,7 @@
-From 73754d04186e8981929543a4b67d9d46f790f6b5 Mon Sep 17 00:00:00 2001
+From 1913335689cacb49c45efc44283a8b20c37bbf7c Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Tue, 22 Apr 2025 10:21:59 +0100
-Subject: [PATCH 26/37] hp/8300cmt: remove xhci_overcurrent_mapping
+Subject: [PATCH 24/33] hp/8300cmt: remove xhci_overcurrent_mapping
 
 No longer needed, as per the following commit:
 
