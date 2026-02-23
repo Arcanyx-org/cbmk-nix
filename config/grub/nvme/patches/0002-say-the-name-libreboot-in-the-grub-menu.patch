@@ -1,7 +1,7 @@
 From 71623385f90580b2138110cf00ee66b7a05abcf6 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Sat, 19 Nov 2022 16:30:24 +0000
-Subject: [PATCH 02/15] say the name canoeboot, in the grub menu
+Subject: [PATCH 02/10] say the name canoeboot, in the grub menu
 
 ---
  grub-core/normal/main.c | 2 +-
