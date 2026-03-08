@@ -25,6 +25,7 @@
 /.version
 /.versiondate
 /util/nvmutil/nvm
+/util/nvmutil/nvmutil
 /src/
 /CHANGELOG
 /todo.txt
